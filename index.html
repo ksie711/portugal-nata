@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>에그타르트 길잡이</title>
+<title>포르투갈 나타 원정대</title>
 <meta name="description" content="리스본·포르투 에그타르트 가게 추천, 현지 주문 문장, 여행 기록을 담은 여행 길잡이">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#fff3c4">
 <meta property="og:type" content="website">
-<meta property="og:title" content="에그타르트 길잡이">
+<meta property="og:title" content="포르투갈 나타 원정대">
 <meta property="og:description" content="리스본·포르투 에그타르트 가게 추천, 현지 주문, 여행 기록">
 <meta property="og:image" content="https://ksie711.github.io/portugal-nata/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://ksie711.github.io/portugal-nata/">
-<meta name="claude:search" content="리스본과 포르투의 유명 에그타르트(파스텔 드 나타) 가게를 골라 주는 여행용 웹앱. 도시와 좋아하는 맛, 앉을 자리나 화장실 같은 조건을 여러 개 고르면 세 곳을 권하고, 가게마다 값·여는 시간·좌석·화장실과 구글 지도 길 찾기가 있다. 포르투갈어 주문 문장을 만들어 점원에게 크게 보여 주고, 방문 기록과 메모를 타일 벽으로 모은다. 픽셀 아트 에그타르트와 아줄레주 타일 무늬, 그림 지도, 미니 게임이 있다.">
+<meta name="claude:search" content="포르투갈 나타 원정대: 리스본과 포르투의 유명 에그타르트(파스텔 드 나타) 가게를 골라 주는 여행용 웹앱. 도시와 좋아하는 맛, 앉을 자리나 화장실 같은 조건을 여러 개 고르면 세 곳을 권하고, 가게마다 값·여는 시간·좌석·화장실과 구글 지도 길 찾기가 있다. 포르투갈어 주문 문장을 만들어 점원에게 크게 보여 주고, 방문 기록과 메모를 타일 벽으로 모은다. 픽셀 아트 에그타르트와 아줄레주 타일 무늬, 그림 지도, 미니 게임이 있다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
@@ -46,7 +46,8 @@ h1{font-family:var(--px);font-weight:400}h1,h2,h3{text-wrap:balance;line-height:
 
 <style>
 .band{height:24px;background-size:24px 24px;image-rendering:pixelated;border-bottom:3px solid var(--ink)}
-header{display:flex;align-items:center;gap:10px;padding:12px 0 0}header h1{font-size:1.3rem;flex:1}
+header{display:flex;align-items:center;gap:10px;padding:12px 0 0}header h1{font-size:1.3rem;flex:1;line-height:1.3}
+.flag{flex:0 0 auto;display:flex}
 .tools{margin-top:12px}.tools .btn{min-height:50px}
 .plate{background:#fff;border:2px solid var(--ink);padding:2px;display:flex}
 .intro{margin-top:16px;display:grid;gap:10px}.intro .introt{font-weight:800;font-size:1.1rem}
@@ -55,7 +56,7 @@ header{display:flex;align-items:center;gap:10px;padding:12px 0 0}header h1{font-
 </style>
 <div class="band" id="band"></div>
 <div class="wrap">
-<header><span id="logo"></span><h1>에그타르트 길잡이</h1></header>
+<header><span id="logo"></span><h1>포르투갈 나타 원정대</h1><span class="flag" id="flag" role="img" aria-label="포르투갈 국기"></span></header>
 <div class="two keep2 tools">
   <button class="btn" data-leg="help">쓰는 법 보기</button>
   <button class="btn" id="bigBtn" aria-pressed="false">글자 크게</button>
@@ -475,7 +476,7 @@ nav a:last-child{border-right:0}nav a[aria-current="page"]{background:var(--main
 .pslide{flex:0 0 100%;height:100%;overflow-y:auto;padding:12px 16px 8px;display:flex;flex-direction:column;gap:14px}
 .pslide>.box{display:grid;gap:12px}
 .pslide h2{font-size:1.35rem;display:flex;align-items:center;gap:10px}
-.pslide .part{display:flex;justify-content:center;padding:6px 0}
+.pslide .part{display:flex;justify-content:center;align-items:center;gap:16px;padding:6px 0}
 .plist{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .plist li{display:flex;gap:10px;align-items:flex-start;font-size:1.05rem}
 .plist li>b:first-child{flex:0 0 auto;min-width:1.7em;height:1.7em;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);font-size:.95rem}
@@ -650,6 +651,10 @@ Object.assign(byId.nlis,{area:'산타 카타리나 거리 506',hours:'월·수 8
 byId.nsn.area='히베이라 강변';
 Object.assign(byId.douro,{area:'사 다 반데이라 거리',seat:'?'});SEATNOTE.douro='바깥 자리가 많다는 안내 글이 있지만, 그 글에 적힌 번지(115번지)가 구글 지도 주소(148번지)와 달라 이 지점 이야기인지 확실하지 않습니다.';
 
+// 픽셀 포르투갈 국기 (초록 2/5, 빨강 3/5, 노란 혼천의와 방패)
+SPR.flag=["kkkkkkkkkkkkkkkkkkkkkkkkkk", "kGGGGGGGGGEEEEEEEEEEEEEEEk", "kGGGGGGGGGEEEEEEEEEEEEEEEk", "kGGGGGGGGGEEEEEEEEEEEEEEEk", "kGGGGGGTTTTTTEEEEEEEEEEEEk", "kGGGGGTTGGEETTEEEEEEEEEEEk", "kGGGGGTGTSSSTTEEEEEEEEEEEk", "kGGGGTTGSWrWSTTEEEEEEEEEEk", "kGGGGTGGSrrrSETEEEEEEEEEEk", "kGGGGTTGSWrWSTTEEEEEEEEEEk", "kGGGGGTGSWWWSTEEEEEEEEEEEk", "kGGGGGTTTSTSTTEEEEEEEEEEEk", "kGGGGGGTTTTTTEEEEEEEEEEEEk", "kGGGGGGGGGEEEEEEEEEEEEEEEk", "kGGGGGGGGGEEEEEEEEEEEEEEEk", "kGGGGGGGGGEEEEEEEEEEEEEEEk", "kGGGGGGGGGEEEEEEEEEEEEEEEk", "kkkkkkkkkkkkkkkkkkkkkkkkkk"];
+const FLAGPAL={"G": "#0b7a3b", "E": "#d62d20", "T": "#f6cf4a", "S": "#a0221a", "W": "#ffffff", "r": "#2a5caa", "k": "#2a1d12"};
+
 // ---------- 저장 (이 기기에만) ----------
 // 기존 형식 그대로: nata-log-v1 = {가게id:{ate,at,memo}}, nata-prefs-v1 = {city,taste,big,seen,best,total, …새 항목 tastes,needs,introSeen,orders}
 const KEY='nata-log-v1';let log={},prefs={};
@@ -750,7 +755,7 @@ function renderReward(){const n=total();$('#funBest').innerHTML=bestLine();
 function render(fresh){
   document.body.dataset.city=st.city;
   const tileURL=`url("data:image/svg+xml,${encodeURIComponent(spr(TILE,3,TILEPAL[st.city]))}")`;$('#band').style.backgroundImage=tileURL;document.querySelectorAll('.fband').forEach(e=>e.style.backgroundImage=tileURL);
-  $('#logo').innerHTML=spr('tart',3);
+  $('#logo').innerHTML=spr('tart',3);$('#flag').innerHTML=spr('flag',2,FLAGPAL);
   document.querySelectorAll('[data-spr]').forEach(e=>e.innerHTML=spr(e.dataset.spr,+(e.dataset.px||(e.closest('.legbtn')?3:2)),INKONLY.includes(e.dataset.spr)?INK:PAL));
   document.querySelectorAll('[data-pal]').forEach(e=>e.innerHTML=spr('pal',+e.dataset.pal));
   document.querySelectorAll('button[data-city]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.city===st.city));
@@ -868,7 +873,7 @@ function buildExport(){const rows=S.filter(s=>log[s.id]&&(log[s.id].ate||log[s.i
   const l={};rows.forEach(s=>{const L=log[s.id];l[s.id]=[L.ate?1:0,L.at||'',L.memo||'',L.rate||0,L.again||'']});
   const code=b64e(JSON.stringify({v:1,l,t:prefs.total||0,b:prefs.best||{},o:prefs.orders||[]}));
   const lines=rows.map(s=>{const L=log[s.id];return `${cityName(s.c)} ${s.ko}${L.ate?` (방문 완료${L.at?' '+dateKo(L.at):''}${L.rate?` · 나의 만족도 ${L.rate}/5`:''}${L.again?' · '+AGAIN.find(a=>a[0]===L.again)[1]:''})`:''}${L.memo?': '+L.memo.replace(/\s*\n\s*/g,' / '):''}`});
-  return `내 에그타르트 여행 기록 (방문 ${rows.filter(s=>log[s.id].ate).length}곳)\n${lines.join('\n')}\n\n새 기기에서 에그타르트 길잡이 → 여행 기록 → 기록 가져오기 칸에 이 글을 통째로 붙여 넣으면 그대로 옮겨져요.\n기록 코드: NATA1.${code}`}
+  return `내 에그타르트 여행 기록 (방문 ${rows.filter(s=>log[s.id].ate).length}곳)\n${lines.join('\n')}\n\n새 기기에서 포르투갈 나타 원정대 → 여행 기록 → 기록 가져오기 칸에 이 글을 통째로 붙여 넣으면 그대로 옮겨져요.\n기록 코드: NATA1.${code}`}
 const guessDate=(m,d)=>{const now=new Date();let y=now.getFullYear();if(m>now.getMonth()+1||(m===now.getMonth()+1&&d>now.getDate()))y--;return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`};
 function parseImport(text){const m=/NATA1\.([A-Za-z0-9+/=\s]+)/.exec(text||'');
   if(m){try{const d=JSON.parse(b64d(m[1].replace(/\s+/g,'')));if(d&&d.v===1&&d.l&&typeof d.l==='object'){const out={};
@@ -955,7 +960,7 @@ SPR.hand=['.....kk.......','....kSSk......','....kSSk......','....kSSkkk....','.
 const NAVS=['가게<br>추천','전체<br>가게','현지<br>주문','여행<br>기록','즐길<br>거리'];
 const pmock=k=>`<div class="pmock"><small>화면 맨 아래 메뉴</small><div class="pnav">${NAVS.map((x,i)=>`<span class="${i===k?'on':''}">${x}</span>`).join('')}</div><div class="phands">${NAVS.map((_,i)=>`<span>${i===k?spr('hand',2):''}</span>`).join('')}</div></div>`;
 const PRO=[
- {h:'에그타르트 길잡이에 오신 걸 환영해요!',art:spr('pal',6),li:['리스본과 포르투에서 맛있는 에그타르트 가게를 찾아 드려요.','화면 맨 아래 <b>메뉴 다섯 개</b>만 알면 돼요. 하나씩 소개해 드릴게요!','옆으로 넘기거나 <b>다음</b>을 누르세요. 바로 쓰고 싶으면 <b>건너뛰기</b>를 눌러도 돼요.'],num:false},
+ {h:'포르투갈 나타 원정대에 오신 걸 환영해요!',art:spr('pal',6)+spr('flag',3,FLAGPAL),li:['리스본과 포르투에서 맛있는 에그타르트 가게를 찾아 드려요.','포르투갈에서는 에그타르트를 <b>나타</b>라고 불러요. 그래서 이름이 포르투갈 나타 원정대예요!','화면 맨 아래 <b>메뉴 다섯 개</b>만 알면 돼요. 하나씩 소개해 드릴게요!','옆으로 넘기거나 <b>다음</b>을 누르세요. 바로 쓰고 싶으면 <b>건너뛰기</b>를 눌러도 돼요.'],num:false},
  {h:'① 가게 추천',nav:0,art:spr('tart',4),li:['지금 있는 도시(리스본·포르투)를 골라요.','좋아하는 맛을 골라요. 앉을 자리나 화장실이 꼭 필요하면 그것도 골라요.','권하는 가게에서 <b>구글 지도로 길 찾기</b>를 눌러 찾아가요.','먹고 나면 <b>방문 완료 체크</b>를 눌러요. 잘못 눌렀으면 <b>실행 취소</b>!']},
  {h:'② 전체 가게',nav:1,art:spr('shop',4),li:['이 도시의 가게가 모두 종류별로 모여 있어요.','그림 지도의 숫자는 가게 카드 번호와 같아요.','파란 칸은 가까이 모인 가게예요. 누르면 목록이 나와요.']},
  {h:'③ 현지 주문',nav:2,art:spr('cup',5),li:['에그타르트 개수와 마실 것을 고르면 포르투갈어 주문 문장이 만들어져요.','<b>점원에게 크게 보여 주기</b>를 누르고 화면을 보여 주세요.','"화장실이 어디예요?" 같은 자주 쓰는 한마디도 있어요.']},
