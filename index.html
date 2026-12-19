@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에그타르트 길잡이</title>
+<meta name="description" content="리스본·포르투 에그타르트 가게 추천, 현지 주문 문장, 여행 기록을 담은 여행 길잡이">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#fff3c4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="에그타르트 길잡이">
+<meta property="og:description" content="리스본·포르투 에그타르트 가게 추천, 현지 주문, 여행 기록">
+<meta property="og:image" content="https://ksie711.github.io/portugal-nata/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ksie711.github.io/portugal-nata/">
+<meta name="claude:search" content="리스본과 포르투의 유명 에그타르트(파스텔 드 나타) 가게를 골라 주는 여행용 웹앱. 도시와 좋아하는 맛, 앉을 자리나 화장실 같은 조건을 여러 개 고르면 세 곳을 권하고, 가게마다 값·여는 시간·좌석·화장실과 구글 지도 길 찾기가 있다. 포르투갈어 주문 문장을 만들어 점원에게 크게 보여 주고, 방문 기록과 메모를 타일 벽으로 모은다. 픽셀 아트 에그타르트와 아줄레주 타일 무늬, 그림 지도, 미니 게임이 있다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+/* 배치: 한 줄 세로 흐름(도시 → 맛 → 조건 → 지도 → 추천 세 곳), 아래 고정 메뉴 5개. 픽셀 글꼴은 로고·장식 제목·게임 점수에만, 나머지는 읽기 쉬운 한글 글꼴. 도시마다 색 토큰만 바뀜 */
+:root{color-scheme:light;--bg:#fff3c4;--paper:#fffdf5;--ink:#2a1d12;--main:#f2b705;--on-main:#2a1d12;--sub:#1f5fa8;--soft:#ffe58a;
+--px:"Galmuri11","DungGeunMo",monospace;--body:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+body[data-city="P"]{--bg:#dfe9f7;--paper:#ffffff;--ink:#12203a;--main:#1d4f9c;--on-main:#ffffff;--sub:#8a1f33;--soft:#c9dcf5}
+*{box-sizing:border-box}html{font-size:18px}html.big{font-size:22px}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--sub)}p{margin:0}
+:focus-visible{outline:4px solid var(--sub);outline-offset:2px}
+.wrap{max-width:600px;margin:0 auto;padding:0 16px calc(130px + env(safe-area-inset-bottom))}html.big .wrap{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+h1{font-family:var(--px);font-weight:400}h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}h2,h3{font-weight:800}
+.px{font-family:var(--px);font-weight:400}
+.box{background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:16px}
+.btn{font-family:var(--body);font-weight:700;font-size:1rem;line-height:1.35;min-height:56px;padding:10px 14px;background:var(--paper);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+[hidden]{display:none!important}
+.step{font-size:1.15rem;margin:24px 0 10px}.step small{font-size:.9rem;font-weight:600}
+.hint{margin:10px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}html.big .two:not(.keep2){grid-template-columns:1fr}
+.two .btn{display:flex;align-items:center;gap:8px;justify-content:center;text-align:center}
+</style>
+</head>
+<body data-city="L">
+
+<style>
+.band{height:24px;background-size:24px 24px;image-rendering:pixelated;border-bottom:3px solid var(--ink)}
+header{display:flex;align-items:center;gap:10px;padding:12px 0 0}header h1{font-size:1.3rem;flex:1}
+.tools{margin-top:12px}.tools .btn{min-height:50px}
+.plate{background:#fff;border:2px solid var(--ink);padding:2px;display:flex}
+.intro{margin-top:16px;display:grid;gap:10px}.intro .introt{font-weight:800;font-size:1.1rem}
+.intro a.lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.intro ol{margin:0;padding-left:1.4em;font-size:1.1rem;font-weight:600}.intro li{margin:4px 0}
+</style>
+<div class="band" id="band"></div>
+<div class="wrap">
+<header><span id="logo"></span><h1>에그타르트 길잡이</h1></header>
+<div class="two keep2 tools">
+  <button class="btn" data-leg="help">쓰는 법 보기</button>
+  <button class="btn" id="bigBtn" aria-pressed="false">글자 크게</button>
+</div>
+<div class="box intro" id="intro" hidden>
+  <p class="introt">이렇게 쓰면 돼요</p>
+  <ol><li>여행 중인 도시를 골라요.</li><li>좋아하는 맛을 골라요.</li><li>추천 가게로 떠나요!</li></ol>
+  <div class="two"><button class="btn" id="introClose">알겠어요</button><button class="btn" data-leg="help">자세한 쓰는 법</button></div>
+  <p class="hint">다른 휴대폰에서 쓰던 기록이 있나요? <a class="lnk" href="#record-import">여행 기록에서 가져오기</a></p>
+</div>
+<div id="cityBlock">
+  <h2 class="step">1. 지금 어느 도시인가요?</h2>
+  <div class="two keep2" role="group" aria-label="도시 고르기">
+    <button class="btn" data-city="L" aria-pressed="true"><span class="plate" data-spr="tram"></span>리스본</button>
+    <button class="btn" data-city="P" aria-pressed="false"><span class="plate" data-spr="bridge"></span>포르투</button>
+  </div>
+</div>
+
+<!-- 가게 추천 -->
+<style>
+#picks,.list{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.chosen{margin-top:16px;padding:12px;border:3px solid var(--ink);background:var(--paper);display:grid;gap:10px}
+.chosen b{font-weight:800}.chosen .two .btn{min-height:50px}
+.mapwrap{margin-top:16px}.mapcap{font-weight:700;margin-bottom:6px}
+.mapbox svg{display:block;width:100%;height:auto;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.mapbox text{font-family:var(--body);font-weight:700;font-size:15px;paint-order:stroke;stroke:#fffdf5;stroke-width:4px;stroke-linejoin:round;fill:#2a1d12}
+.mapbox text.rv{fill:#fff;stroke:#2a5caa;font-size:16px}.mapbox text.bn{fill:#fff;stroke:none;font-size:12px;font-weight:800}
+.mapinfo{margin-top:12px;padding:10px 12px;border:3px solid var(--ink);background:var(--paper)}
+.mi{display:grid;gap:6px;padding:6px 0}.mi+.mi{border-top:2px dotted var(--ink)}.mi b{font-weight:800;font-size:1.1rem}
+.mi .two .btn,.mi .go{min-height:50px;font-size:1rem}
+.pin{cursor:pointer;outline:none}.pin .hit{fill:transparent}.pin.sel .hit,.pin:focus-visible .hit{fill:rgba(242,183,5,.5);stroke:#2a1d12;stroke-width:2}
+.zoom{margin-bottom:10px}.zoom .btn{min-height:50px}
+@keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}.bell{display:inline-block;vertical-align:middle;margin-left:8px;transform-origin:50% 0}.bell.ring{animation:ring .45s 2}
+@keyframes pop{from{transform:translateY(8px);opacity:.4}to{transform:none;opacity:1}}#picks.fresh .card{animation:pop .35s both}
+.warn{margin:0 0 14px;padding:10px 12px;border:3px dashed var(--ink);background:var(--paper);font-weight:600}
+.listnote{margin:0 0 10px;padding:8px 10px;border-left:6px solid var(--sub);background:var(--paper);font-size:.95rem}
+.legbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--soft);margin-bottom:18px}
+.donebox{margin-top:26px;display:grid;gap:10px}.donebox h3{font-size:1.1rem}
+.drow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:8px 0;border-top:2px dotted var(--ink)}
+.drow .btn{min-height:48px}
+</style>
+<section class="view" id="v-pick">
+  <h2 class="step">2. 어떤 맛이 좋으세요? <small>여러 개 골라도 돼요</small></h2>
+  <div class="two" id="qTaste" role="group" aria-label="맛 고르기">
+    <button class="btn" data-t="light">덜 단 맛</button>
+    <button class="btn" data-t="crisp">바삭한 식감</button>
+    <button class="btn" data-t="rich">진한 크림</button>
+    <button class="btn" data-t="fun">색다른 맛</button>
+  </div>
+  <h2 class="step">3. 이런 곳이면 좋겠어요 <small>필요할 때만</small></h2>
+  <div class="two" id="qNeed" role="group" aria-label="가게 조건">
+    <button class="btn" data-n="seat">앉아서 먹을 수 있는 곳</button>
+    <button class="btn" data-n="wc">화장실이 있는 곳</button>
+  </div>
+  <p class="hint">자리와 화장실은 글로 확인된 가게만 맞는 것으로 쳐요.</p>
+  <div class="chosen" id="chosen"></div>
+  <div class="mapwrap" id="pickMapWrap"><p class="mapcap">위치 참고용 그림 지도</p><div class="mapbox" id="pickMap"></div><div class="mapinfo" data-list="p"></div></div>
+  <h2 class="step" id="pickTitle"></h2>
+  <div id="pickWarn"></div>
+  <p class="listnote">여행객 추천도와 맛 정보는 후기를 읽고 정리한 값이에요. 공식 평점은 아니에요. 값과 여는 시간은 카드에 적힌 확인 시점 기준이라 바뀔 수 있어요.</p>
+  <button class="btn legbtn" data-leg="all"><span data-spr="chair"></span><span data-spr="wc"></span>그림과 표시의 뜻 보기</button>
+  <div id="picks"></div>
+  <div id="doneBox"></div>
+</section>
+
+<!-- 가게 카드 -->
+<style>
+.card{scroll-margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+.card .head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-start}.card .head>div{flex:1 1 150px;min-width:0}.card h3{overflow-wrap:anywhere}
+.cnum{flex:0 0 auto;min-width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);font-weight:800;font-size:1.05rem;padding:0 6px}
+.card h3{font-size:1.3rem}.card .pt{font-weight:600}.card .branch{margin-top:2px}
+.why{background:var(--sub);color:#fff;padding:6px 10px;font-weight:700;display:grid;gap:2px}
+.why.part{background:var(--paper);color:var(--ink);border:3px dashed var(--ink)}
+.rec{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.rec small{display:block;font-size:.9rem}
+.tarts{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;background:none;border:0;padding:6px 0;min-height:48px}
+.info{border:3px solid var(--ink);background:var(--bg);padding:10px 12px;display:grid;gap:8px}
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.facts dt{font-weight:800}.facts dd{margin:0}
+.chg{font-size:.9rem;font-weight:600}
+.pictos{display:flex;flex-wrap:wrap;gap:10px}
+.pic{display:flex;align-items:center;gap:8px;background:var(--soft);border:3px solid var(--ink);padding:6px 10px;min-height:48px;font-weight:700}
+.pic.unk{background:var(--paper);border-style:dashed}
+.index{border:3px solid var(--ink);padding:10px 12px;background:var(--paper);display:grid;gap:8px}
+.index h4{font-weight:800;font-size:1rem;margin:0}.index h4 small{font-weight:600;display:block;font-size:.9rem}
+.prize{background:var(--sub);color:#fff;padding:2px 8px;display:inline-block;font-weight:700}
+.meters{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+.meter{display:flex;gap:4px;align-items:center}.meter i{width:20px;height:20px;border:2px solid var(--ink);background:var(--paper)}
+.meter i.f{background:var(--main)}.meter span{margin-left:8px}
+.go{display:flex;flex-direction:column;gap:2px;justify-content:center;align-items:center;text-decoration:none;text-align:center;background:var(--sub);color:#fff;font-size:1.1rem;min-height:60px}.go small{font-size:.9rem;font-weight:600}
+.ate-btn,.more{width:100%}.cbtns .btn{min-height:60px}.cbtns small{font-weight:600;font-size:.85rem}
+.detail{border-top:3px dotted var(--ink);padding-top:12px;display:grid;gap:14px}
+.detail h4{font-weight:800;font-size:1rem;margin:0 0 4px}.detail ul{padding-left:1.1em;margin:0}.detail li{margin-bottom:8px}
+.detail p+p{margin-top:6px}
+.mine{display:grid;gap:8px}.mine label{font-weight:800}
+textarea{font:inherit;border:3px solid var(--ink);padding:8px;background:#fff;color:var(--ink);min-height:60px;width:100%;resize:vertical}
+.card.ate{background:var(--soft)}
+.atebadge{background:var(--ink);color:var(--paper);padding:2px 8px;white-space:nowrap;font-weight:700}
+</style>
+
+<!-- 전체 가게 -->
+<style>
+#shopLine{margin:14px 0 0;font-weight:600}
+.group{margin:28px 0 12px;scroll-margin-top:12px;display:grid;gap:4px}.group h2{font-size:1.15rem;display:flex;align-items:center;gap:12px}.gic{flex:0 0 52px;display:flex;justify-content:center}
+</style>
+<section class="view" id="v-shops" hidden>
+  <div class="mapwrap" id="shopMapWrap">
+    <div class="two keep2 zoom" id="zoomBtns"><button class="btn" data-zoom="all">전체 보기</button><button class="btn" data-zoom="center">시내 크게</button></div>
+    <p class="mapcap">위치 참고용 그림 지도</p>
+    <div class="mapbox" id="shopMap"></div><div class="mapinfo" data-list="s"></div></div>
+  <p id="shopLine"></p>
+  <p class="listnote" style="margin-top:12px">여행객 추천도와 맛 정보는 후기를 읽고 정리한 값이에요. 공식 평점은 아니에요. 값과 여는 시간은 카드에 적힌 확인 시점 기준이라 바뀔 수 있어요.</p>
+  <button class="btn legbtn" data-leg="all"><span data-spr="chair"></span><span data-spr="wc"></span>그림과 표시의 뜻 보기</button>
+  <div id="shops"></div>
+</section>
+
+<!-- 현지 주문 -->
+<style>
+.ob{margin-top:18px;display:grid;gap:14px}.ob h2{font-size:1.15rem}.ob h3{font-size:1rem}
+.cnt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cnt b{font-size:1.3rem;min-width:3.2em;text-align:center}
+.cnt .btn{min-width:60px;font-size:1.4rem;padding:6px 10px}
+.drinks{display:grid;gap:8px}
+.drow2{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:8px 10px;border:3px solid var(--ink);background:var(--paper)}
+.drow2.on{background:var(--soft)}.drow2>span{font-weight:700}
+.drow2 .cnt b{font-size:1.15rem;min-width:2.6em}.drow2 .cnt .btn{min-width:52px;min-height:48px;font-size:1.3rem;padding:4px 8px}
+.cnt .btn:disabled{opacity:.35}
+.obprev{border:3px solid var(--ink);background:var(--bg);padding:12px;display:grid;gap:6px}
+.obprev .pt{font-weight:800;font-size:1.15rem}
+.saved{display:grid;gap:10px}.srow{display:grid;grid-template-columns:1fr auto;gap:8px}.srow .btn{text-align:left}
+.phg{display:grid;gap:12px;margin-bottom:8px}
+.ph{text-align:left;width:100%;display:block}.ph b{display:block;font-size:1.1rem}.ph span{display:block;font-weight:500}
+#show{position:fixed;inset:0;background:var(--paper);z-index:9;display:flex;flex-direction:column;justify-content:flex-start;gap:20px;padding:24px;text-align:center;overflow:auto}
+#show>:first-child{margin-top:auto}#show>:last-child{margin-bottom:auto}/* 긴 문장이면 위에서부터, 짧으면 가운데 */
+#showPt{font-weight:800;font-size:clamp(2rem,9vw,3.4rem);line-height:1.25}#showKo{font-size:1.2rem}
+#show .btn{align-self:center;min-width:70%}
+</style>
+<section class="view" id="v-order" hidden>
+  <div class="box ob">
+    <h2>주문 문장 만들기</h2>
+    <p>고르면 아래에 포르투갈어 문장이 만들어져요. 다 고르면 <b>점원에게 크게 보여 주기</b>를 누르세요.</p>
+    <div><h3>에그타르트 몇 개?</h3><div class="cnt"><button class="btn" data-ob="n-" aria-label="하나 빼기">−</button><b id="obN">1개</b><button class="btn" data-ob="n+" aria-label="하나 더하기">+</button></div></div>
+    <div><h3>어디서 드세요?</h3><div class="two keep2" role="group" aria-label="먹는 곳"><button class="btn" data-ob="here">여기서 먹기</button><button class="btn" data-ob="go">포장하기</button></div></div>
+    <div><h3>마실 것 <small>(안 골라도 돼요. 잔 수를 +로 정해요)</small></h3><div id="obDrinks" class="drinks" role="group" aria-label="마실 것"></div></div>
+    <button class="btn" data-ob="canela" aria-pressed="false">계피 가루도 뿌려 주세요</button>
+    <div class="obprev"><span id="obKo"></span><span class="pt" lang="pt" id="obPt"></span></div>
+    <button class="btn startb" id="obShow">점원에게 크게 보여 주기</button>
+    <button class="btn" id="obSave">자주 쓰는 주문으로 저장</button>
+    <div class="saved" id="obSaved"></div>
+  </div>
+  <h2 class="step">자주 쓰는 한마디</h2>
+  <p>누르면 포르투갈어가 화면 가득 크게 나와요.</p>
+  <div id="phrases" style="margin-top:12px"></div>
+</section>
+<div id="show" hidden role="dialog" aria-modal="true" aria-label="주문 문장 크게 보기">
+  <button class="btn showClose">닫기</button>
+  <p>이 화면을 점원에게 보여 주세요</p>
+  <p id="showPt" lang="pt"></p><p id="showKo"></p>
+  <button class="btn showClose">닫기</button>
+</div>
+
+<!-- 여행 기록 -->
+<style>
+#v-record .box{margin-top:18px;display:grid;gap:10px}#v-record h3{font-size:1.1rem}#v-record .lab{font-weight:800}
+#importBox summary{font-weight:800;font-size:1.1rem;min-height:48px;display:flex;align-items:center;cursor:pointer}
+#importBox .ibody{display:grid;gap:10px;margin-top:8px}
+.myrate{display:grid;gap:8px;padding:8px 10px;border:2px dashed var(--ink);background:var(--bg)}
+.myrate .lab small{font-weight:600}
+.rstars{display:flex;gap:6px;flex-wrap:wrap}
+.rs{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--paper);border:2px solid var(--ink);padding:0}
+.rs[aria-pressed="true"]{background:var(--soft);border-width:3px}
+.again{display:grid;gap:6px}.again .btn{min-height:44px;font-size:.95rem;text-align:left;padding:6px 12px}
+.toprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:2px dotted var(--ink)}
+.toprow .rk{font-family:var(--px);font-size:1.2rem;min-width:1.6em}.toprow .tg{font-weight:700;color:var(--sub)}
+.tipline{font-size:.95rem;padding-top:8px;border-top:2px dotted var(--ink)}
+#copyMsg:empty{display:none}#copyMsg{display:grid;gap:8px;font-weight:600}#copyMsg textarea{min-height:140px}
+.recsum{font-weight:700;font-size:1.1rem}
+.wallname{font-weight:800;margin:10px 0 0}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,48px);gap:6px;margin:6px 0}
+.wt{width:48px;height:48px;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;background-size:24px 24px;image-rendering:pixelated}.wt.off{opacity:.3}
+.done{display:flex;gap:10px;align-items:center;font-weight:800;margin-top:4px}
+.recrow{display:grid;gap:6px;padding:10px 0;border-top:2px dotted var(--ink)}.recrow b{font-size:1.1rem}.recrow .btn{justify-self:start;min-height:48px}
+.startb{width:100%;background:var(--main);color:var(--on-main)}.startb:disabled{opacity:.45}
+</style>
+<section class="view" id="v-record" hidden>
+  <h2 class="step">나의 에그타르트 여행 기록</h2>
+  <p class="recsum" id="recSum"></p>
+  <div class="box"><h3>타일 벽</h3><p>방문 완료한 가게마다 타일에 에그타르트가 하나씩 놓여요.</p><div id="walls"></div></div>
+  <div id="myTop"></div>
+  <div id="recList"></div>
+  <div class="box" id="sendBox"><h3>기록 보내 두기</h3>
+    <p>기록은 지금 쓰는 휴대폰에 <b>자동으로 저장</b>돼요. 앱을 닫았다가 다시 열어도 그대로 있어요.</p>
+    <p>휴대폰을 바꾸거나 다른 기기에서도 보고 싶다면, 아래 버튼으로 복사해서 카카오톡 <b>나와의 채팅</b>에 보내 두세요. 새 기기에서는 <b>기록 가져오기</b>에 붙여 넣으면 그대로 이어져요.</p>
+    <button class="btn startb" id="copyLog">기록 복사하기</button>
+    <div id="copyMsg" role="status"></div>
+    <p class="tipline">작은 팁: 이 앱은 늘 같은 방법으로 열어 주세요. 카카오톡에서 열었다면 다음에도 카카오톡에서 열면 돼요. 휴대폰에서 인터넷 기록을 지우면 함께 지워질 수 있으니, 여행이 끝나면 한 번 보내 두면 든든해요.</p></div>
+  <details class="box" id="importBox"><summary>다른 기기에서 쓰던 기록 가져오기</summary>
+    <div class="ibody">
+    <p>예전 휴대폰에서 복사해 둔 기록 글을 아래 칸에 붙여 넣고 <b>기록 가져오기</b>를 누르세요. 지금 있는 기록은 지워지지 않고 함께 합쳐져요.</p>
+    <label for="importTxt" class="lab">복사해 둔 기록 붙여 넣는 칸</label>
+    <textarea id="importTxt" rows="4" placeholder="여기를 길게 누르고 '붙여넣기'를 고르세요"></textarea>
+    <button class="btn startb" id="importBtn">기록 가져오기</button>
+    <p class="hint" id="importMsg" role="status"></p></div></details>
+</section>
+
+<!-- 즐길거리 -->
+<style>
+#v-fun .box{margin-top:18px}#v-fun .reward{margin-top:22px}#v-fun h2{font-size:1.15rem;margin-bottom:8px}
+.reward{display:grid;gap:8px}.reward h3{font-size:1.1rem}.reward h3 small{font-weight:600;font-size:.9rem;display:block}
+.ftiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}html.big .ftiles{grid-template-columns:1fr}
+.ftile{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);min-height:150px}
+.ftile:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.fband{height:20px;background-size:20px 20px;image-rendering:pixelated;border-bottom:3px solid var(--ink)}
+.fbody{display:flex;flex-direction:column;gap:8px;padding:12px;align-items:flex-start;flex:1}
+.fbody b{display:block;font-weight:800;font-size:1.05rem;line-height:1.3}.fbody small{display:block;font-size:1rem}
+.back{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);margin-top:18px}
+.hud{font-family:var(--px);font-size:1.1rem;margin:12px 0 0}
+.gres{display:flex;gap:12px;align-items:flex-start;margin-top:12px;scroll-margin-bottom:120px}.gres:empty{display:none}
+.ovens{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 0}
+.ov{position:relative;background:var(--paper);border:3px solid var(--ink);min-height:104px;display:flex;align-items:flex-end;justify-content:center;padding:6px 0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ov .t{position:absolute;left:0;right:0;top:4px;display:none;justify-content:center;pointer-events:none}
+.ov.on{background:var(--soft)}.ov.on .t{display:flex;animation:pop .2s both}.ov.hit{background:var(--main)}
+#catchCv{display:block;width:100%;max-width:360px;margin:12px auto 0;aspect-ratio:96/100;image-rendering:pixelated;border:3px solid var(--ink);touch-action:none}
+.holds{margin-top:12px}.holds .btn{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.luck{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 0}html.big .luck{grid-template-columns:repeat(4,1fr)}
+@media (max-width:360px){.luck{grid-template-columns:repeat(4,1fr)}}
+.lk{background:var(--paper);border:3px solid var(--ink);min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0;font-weight:800;touch-action:manipulation}
+.lk.open{background:var(--soft)}
+.ladder{display:grid;gap:6px;margin:12px 0 0;padding:10px;border:3px solid var(--ink);background:var(--bg)}
+.rung{display:flex;align-items:center;gap:10px}.rung b{font-weight:800}
+.mybest{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0}
+.cw{flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-width:40px;padding-top:4px}
+.pbar{display:flex;gap:3px;margin:8px 0 4px}.pbar i{flex:1;height:14px;border:2px solid var(--ink);background:var(--paper)}.pbar i.f{background:var(--main)}
+.tier{display:block;font-family:var(--px);font-weight:400;font-size:1.2rem}
+.gres a{display:inline-block;margin-top:4px}
+.gts{display:flex;gap:18px;margin:8px 0 6px}.gt{display:grid;justify-items:center;gap:4px}.gt small{text-align:center;font-size:1rem}
+.lres{margin-top:16px;display:grid;gap:8px}.lres .fort{font-size:1.15rem}.lres .lt{color:var(--sub);font-weight:800}
+#ovenStart,#catchStart{margin-top:12px}
+</style>
+<style>
+#f-story h2{font-size:1.2rem}
+.hello{display:flex;gap:12px;align-items:center;margin-top:18px}
+.ep{margin-top:26px}
+.ep h2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0}
+.ep h2 .no{font-family:var(--px);font-weight:400;background:var(--sub);color:#fff;padding:2px 10px;font-size:1rem}
+.strip{display:grid;gap:14px;margin-top:12px}
+@media (min-width:560px){html:not(.big) .strip{grid-template-columns:1fr 1fr}}
+.panel{position:relative;display:flex;gap:16px;align-items:center;background:var(--paper);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 12px 12px 10px}
+.panel .num{position:absolute;top:-3px;left:-3px;background:var(--ink);color:var(--paper);font-weight:800;padding:0 8px;font-size:1rem}
+.panel .art{flex:0 0 96px;height:96px;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding-bottom:8px;background:var(--bg);border:3px solid var(--ink)}
+.bubble{position:relative;flex:1;min-width:0;background:#fff;border:3px solid var(--ink);padding:8px 10px;font-size:1.05rem;line-height:1.55;margin:0}
+.bubble::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-9px;border:9px solid transparent;border-right:10px solid var(--ink);border-left:0}
+.bubble::after{content:"";position:absolute;left:-7px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:7px solid #fff;border-left:0}
+html.big .panel,html.big .hello{flex-direction:column;align-items:stretch;padding-top:20px}
+html.big .panel .art{flex:none;height:110px}html.big .hello>span:first-child{align-self:center}
+html.big .bubble::before{left:24px;top:-12px;margin-top:0;border:9px solid transparent;border-bottom:10px solid var(--ink);border-top:0}
+html.big .bubble::after{left:27px;top:-6px;margin-top:0;border:6px solid transparent;border-bottom:7px solid #fff;border-top:0}
+.note{margin-top:12px;padding:10px 12px;border:3px dashed var(--ink);background:var(--paper)}
+.vsgrid{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px 10px;align-items:center;margin-top:12px;background:var(--paper);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px}
+.vsgrid .h{display:grid;justify-items:center;gap:4px;font-weight:800;text-align:center}
+.vsgrid .lab{font-weight:800;background:var(--soft);border:2px solid var(--ink);padding:2px 6px;text-align:center}
+.vsgrid .line{grid-column:1/-1;border-top:2px dotted var(--ink)}
+.gcards,.wcards{display:grid;gap:10px;margin-top:12px}.wcards{grid-template-columns:1fr 1fr}html.big .wcards{grid-template-columns:1fr}
+.gcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:3px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink);padding:10px;font:inherit;color:inherit}.gcard:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.go2{display:block;color:var(--sub);margin-top:4px;font-weight:800}
+.gcard .ic{flex:0 0 60px;display:flex;justify-content:center}.gcard b{display:block;font-weight:800}
+.wcard{border:3px solid var(--ink);background:var(--paper);padding:10px}
+.wcard b{display:block;font-weight:800;font-size:1.3rem}.wcard small{display:block;font-size:1rem;font-weight:600}
+#f-story .src{margin-top:26px;display:grid;gap:10px}
+#f-story summary{font-weight:800;min-height:48px;display:flex;align-items:center;cursor:pointer}
+#srcs{padding-left:1.1em}
+</style>
+<section class="view" id="v-fun" hidden>
+  <div id="funMenu">
+    <div class="ftiles">
+      <a class="ftile" href="#fun-story"><span class="fband"></span><span class="fbody"><span data-spr="monk" data-px="3"></span><b>에그타르트 이야기</b><small>만화로 보는 유래와 먹는 법</small></span></a>
+      <a class="ftile" href="#fun-luck"><span class="fband"></span><span class="fbody"><span data-spr="ticket" data-px="4"></span><b>나타 운세 뽑기</b><small>문방구 뽑기처럼</small></span></a>
+      <a class="ftile" href="#fun-oven"><span class="fband"></span><span class="fbody"><span data-spr="oven" data-px="4"></span><b>오븐에서 꺼내기</b><small>두더지 잡기처럼</small></span></a>
+      <a class="ftile" href="#fun-catch"><span class="fband"></span><span class="fbody"><span data-spr="trayic" data-px="4"></span><b>떨어지는 나타 받기</b><small>쟁반으로 받기</small></span></a>
+    </div>
+    <div class="box reward"><h3>게임 보상 <small>게임에서 모은 나타와 칭호예요. 실제 방문 기록과는 따로 모여요.</small></h3><div class="mybest" id="funBest"></div><div id="goldTiles"></div></div>
+  </div>
+
+  <div class="fpage" id="f-story" hidden>
+    <a class="btn back" href="#fun">← 즐길거리로 돌아가기</a>
+  <div class="hello"><span data-pal="4"></span><p class="bubble">안녕하세요! 저는 나타예요. 에그타르트 이야기를 만화로 들려드릴게요.</p></div>
+
+  <div class="ep"><h2><span class="no">제1화</span>에그타르트는 어디서 왔을까요</h2><div class="strip"><div class="panel"><span class="num">1</span><div class="art"><span data-spr="monk" data-px="4"></span></div><p class="bubble">옛날 옛적, 리스본 벨렝에 있는 제로니무스 수도원 이야기예요.</p></div><div class="panel"><span class="num">2</span><div class="art"><span data-spr="egg" data-px="4"></span><span data-spr="shirt" data-px="4"></span></div><p class="bubble">수도사들은 달걀흰자로 옷에 풀을 먹였대요. 노른자가 잔뜩 남았죠.</p></div><div class="panel"><span class="num">3</span><div class="art"><span data-spr="yolk" data-px="4"></span><span data-spr="tart" data-px="3"></span></div><p class="bubble">남은 노른자로 구운 과자가 에그타르트가 되었대요.</p></div><div class="panel"><span class="num">4</span><div class="art"><span data-spr="shop" data-px="4"></span></div><p class="bubble">1837년부터 지금의 파스테이스 드 벨렝에서 팔아요. 만드는 법은 지금도 비밀!</p></div></div>
+    <p class="note">1~3번은 전해 내려오는 이야기예요. 기록으로 다 확인된 사실은 아니에요. 4번의 1837년은 벨렝 가게가 밝힌 역사예요.</p></div>
+
+  <div class="ep"><h2><span class="no">제2화</span>맛있게 먹는 법</h2><div class="strip"><div class="panel"><span class="num">1</span><div class="art"><span data-spr="tart" data-px="4"></span></div><p class="bubble">첫 입은 아무것도 뿌리지 말고 드셔 보세요. 크림 맛을 먼저 봐요.</p></div><div class="panel"><span class="num">2</span><div class="art"><span data-spr="shaker" data-px="4"></span></div><p class="bubble">그다음 계피 가루를 뿌려요. 포르투갈 말로 카넬라예요.</p></div><div class="panel"><span class="num">3</span><div class="art"><span data-spr="cup" data-px="4"></span></div><p class="bubble">에스프레소 한 잔과 함께 드세요. 리스본에서는 비카라고 불러요.</p></div><div class="panel"><span class="num">4</span><div class="art"><span data-spr="oven" data-px="4"></span></div><p class="bubble">포장했다면 에어프라이어나 오븐에 3~4분. 다시 바삭해져요.</p></div></div>
+    <p class="note">이 앱에 담긴 리스본 가게는 한 개 1.40~1.70유로예요(2026년 7월 기준 후기). 앉아서 먹으면 값을 더 받는 가게도 있어요. 값은 바뀔 수 있어요.</p></div>
+
+  <div class="ep"><h2><span class="no">제3화</span>검은 점의 비밀</h2><div class="strip"><div class="panel"><span class="num">1</span><div class="art"><span data-spr="tart" data-px="4"></span></div><p class="bubble">윗면의 검은 점, 혹시 탄 걸까요?</p></div><div class="panel"><span class="num">2</span><div class="art"><span data-spr="flame" data-px="5"></span></div><p class="bubble">아니에요! 아주 뜨거운 불에 설탕이 익은 자국이에요. 이게 고소한 맛을 내요.</p></div></div></div>
+
+  <div class="ep"><h2><span class="no">제4화</span>홍콩식과 뭐가 달라요</h2>
+    <div class="vsgrid">
+      <span></span><span class="h"><span data-spr="tart" data-px="4"></span>포르투갈식</span><span class="h"><span data-spr="hk" data-px="4"></span>홍콩식</span>
+      <span class="line"></span>
+      <span class="lab">껍질</span><span>얇게 겹겹이 부서져요</span><span>쿠키처럼 부서져요</span>
+      <span class="line"></span>
+      <span class="lab">크림</span><span>흘러내릴 듯 부드러워요</span><span>푸딩처럼 탱탱해요</span>
+      <span class="line"></span>
+      <span class="lab">윗면</span><span>갈색·검은 점이 있어요</span><span>점 없이 매끈해요</span>
+    </div></div>
+
+  <div class="ep"><h2><span class="no">더 알기</span>가게는 다섯 종류</h2>
+    <p class="note" style="border-style:solid">아래 메뉴의 <b>전체 가게</b>에서는 가게가 이 다섯 종류로 묶여 있어요. 같은 그림이 묶음 제목 옆에 있어요. 누르면 그 가게들이 바로 나와요.</p>
+    <div class="gcards" id="groupDl"></div></div>
+
+  <div class="ep"><h2><span class="no">더 알기</span>알아 두면 좋은 말</h2><div class="wcards">
+    <div class="wcard"><b>나타</b>에그타르트<small lang="pt">Nata</small></div>
+    <div class="wcard"><b>카넬라</b>계피 가루<small lang="pt">Canela</small></div>
+    <div class="wcard"><b>비카</b>에스프레소 (리스본)<small lang="pt">Bica</small></div>
+    <div class="wcard"><b>갈랑</b>우유 많은 커피<small lang="pt">Galão</small></div>
+    <div class="wcard"><b>파스텔라리아</b>빵·과자 카페<small lang="pt">Pastelaria</small></div>
+    <div class="wcard"><b>오브리가다</b>고맙습니다 (여성이 말할 때)<small lang="pt">Obrigada</small></div>
+    <div class="wcard"><b>오브리가두</b>고맙습니다 (남성이 말할 때)<small lang="pt">Obrigado</small></div>
+  </div></div>
+
+  <div class="box src"><h2>이 정보는 어디서 왔나요</h2>
+    <p>블로그 후기와 구글 지도 후기를 읽고 정리했습니다. 여는 시간은 주로 2026년 12월 19일에 구글 지도에서 확인했고, 값은 카드마다 기준 시점을 적었습니다. 값과 여는 시간은 바뀔 수 있습니다.</p>
+    <p>지점이 여러 곳인 가게는 카드에 적힌 지점 기준입니다. 다른 지점은 자세히 보기에 따로 적었습니다.</p>
+    <p>앉는 자리와 화장실은 글로 확인된 가게만 '있음'으로 적었습니다. '정보 미확인'은 없다는 뜻이 아니라 아직 모른다는 뜻입니다. 가게 추천에서 자리나 화장실을 고르면 확인된 가게만 맞는 것으로 칩니다.</p>
+    <p>여행객 추천도(타르트 그림 1~5개)는 읽은 글들이 그 가게를 얼마나 강하게 권하는지 정리한 자체 추천도입니다. '어떤 맛인가요?'의 바삭함·크림·단맛도 후기를 읽고 매긴 값입니다. 둘 다 대회 점수나 공식 평점이 아닙니다.</p>
+    <p>비건 나타는 달걀과 우유를 넣지 않았다는 뜻이지, 알레르기에 안전하다는 뜻이 아닙니다. 같은 주방에서 밀가루, 달걀, 우유, 견과류를 함께 다룰 수 있습니다. 알레르기가 있다면 꼭 가게에 물어보세요.</p>
+    <p>방문 기록과 메모는 지금 쓰는 휴대폰에 자동으로 저장됩니다. 다른 기기로 옮길 때는 여행 기록의 '기록 복사하기'와 '기록 가져오기'를 쓰세요.</p>
+    <details><summary>참고한 글 목록 보기</summary><ul id="srcs"></ul></details></div>
+  </div>
+
+  <div class="fpage" id="f-luck" hidden>
+    <a class="btn back" href="#fun">← 즐길거리로 돌아가기</a>
+    <div class="box"><h2>나타 운세 뽑기</h2>
+      <p>문방구 뽑기판처럼 칸 하나를 누르세요. 오늘의 운세와 가 볼 가게가 나와요. 가게는 위에서 고른 도시에서, 아직 방문하지 않은 곳 중에 골라요.</p>
+      <div class="luck" id="luck"></div>
+      <div id="luckResult" role="status"></div>
+      <button class="btn" id="luckReset" style="width:100%;margin-top:14px">새 뽑기판으로 바꾸기</button></div>
+  </div>
+
+  <div class="fpage" id="f-oven" hidden>
+    <a class="btn back" href="#fun">← 즐길거리로 돌아가기</a>
+    <div class="box"><h2>오븐에서 나타 꺼내기</h2>
+      <p>오븐 위로 나타가 나오면 그 오븐을 눌러 꺼내 주세요. 30초 동안 합니다. 놓쳐도 괜찮아요.</p>
+      <div class="ladder"></div>
+      <p class="mybest" id="ovenBest"></p>
+      <button class="btn startb" id="ovenStart">시작하기</button>
+      <p class="hud" id="ovenHud">시작하기를 누르세요</p>
+      <div class="ovens" id="ovens"></div>
+      <p class="gres" id="ovenResult" role="status"></p></div>
+  </div>
+
+  <div class="fpage" id="f-catch" hidden>
+    <a class="btn back" href="#fun">← 즐길거리로 돌아가기</a>
+    <div class="box"><h2>떨어지는 나타 받기</h2>
+      <p>위에서 떨어지는 나타를 쟁반으로 받아 주세요. 그림 위를 손가락으로 밀거나, 아래 버튼을 누르고 있으면 쟁반이 움직여요. 30초 동안 합니다.</p>
+      <div class="ladder"></div>
+      <p class="mybest" id="catchBest"></p>
+      <button class="btn startb" id="catchStart">시작하기</button>
+      <p class="hud" id="catchHud">시작하기를 누르세요</p>
+      <canvas id="catchCv" aria-label="떨어지는 나타 받기 게임 화면"></canvas>
+      <div class="two keep2 holds"><button class="btn" data-hold="-1">◀ 왼쪽</button><button class="btn" data-hold="1">오른쪽 ▶</button></div>
+      <p class="gres" id="catchResult" role="status"></p></div>
+  </div>
+</section>
+</div>
+
+<!-- 알림 (실행 취소) -->
+<style>
+#toast{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:8;max-width:576px;margin:0 auto;background:var(--ink);color:var(--paper);padding:12px 14px;border:3px solid var(--paper);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+html.big #toast{bottom:calc(110px + env(safe-area-inset-bottom))}
+#toast p{flex:1 1 200px;font-weight:600}#toast .btn{min-height:48px;background:var(--main);color:var(--on-main);border-color:var(--paper)}
+</style>
+<div id="toast" role="status" hidden><p id="toastMsg"></p><button class="btn" id="toastUndo" hidden>실행 취소</button></div>
+
+<!-- 그림 설명 · 쓰는 법 -->
+<style>
+#legend{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#legend .box{width:100%;max-width:600px;max-height:88%;overflow:auto;box-shadow:none;border-bottom:0;padding-top:0}
+.leghead{position:sticky;top:0;background:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-bottom:2px dotted var(--ink);margin-bottom:12px}
+.leghead h2{font-size:1.2rem}.leghead .btn{min-height:48px}
+.legClose{position:sticky;bottom:0}
+#legHere{background:var(--soft);border:3px solid var(--ink);padding:10px 12px;margin-bottom:16px}#legHere h3{font-size:1.1rem;margin:0 0 6px}#legHere ul{margin:0;padding-left:1.2em}#legHere li{margin:4px 0}
+#legNow{background:var(--soft);border:3px solid var(--ink);padding:10px;margin-bottom:14px}#legNow:empty{display:none}#legNow a{display:inline-block;margin-left:6px}
+.tscale{border:3px solid var(--ink);padding:10px;margin-bottom:12px;background:var(--bg)}.tscale h3,.legh{font-size:1.05rem;margin:0 0 6px}.tscale p{margin-bottom:8px}
+.trow{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:6px 0;border-top:2px dotted var(--ink)}.trow span:first-child{display:flex;gap:3px}
+#howto{margin:0 0 6px;padding-left:1.4em}#howto li{margin-bottom:10px}
+.legrow{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:2px dotted var(--ink)}.legrow span:first-child{flex:0 0 48px;display:flex;justify-content:center}
+</style>
+<div id="legend" hidden role="dialog" aria-modal="true" aria-label="설명">
+  <div class="box">
+    <div class="leghead"><h2 id="legTitle">그림과 표시의 뜻</h2><button class="btn legClose2">닫기 ✕</button></div>
+    <p id="legNow"></p>
+    <div id="legHere" hidden></div>
+    <h3 id="howtoH" class="legh" hidden style="margin-top:4px">처음부터 끝까지</h3>
+    <ol id="howto" hidden>
+      <li>위에서 여행 중인 도시를 골라요.</li>
+      <li>좋아하는 맛을 골라요. 여러 개 골라도 되고, 안 골라도 돼요.</li>
+      <li>앉을 자리나 화장실이 꼭 필요하면 <b>이런 곳이면 좋겠어요</b>에서 골라요.</li>
+      <li>추천 가게 중 하나를 골라 <b>구글 지도로 길 찾기</b>를 눌러요.</li>
+      <li>가게에서는 아래 메뉴 <b>현지 주문</b>에서 주문 문장을 만들어 점원에게 보여 줘요.</li>
+      <li>먹고 나면 <b>방문 완료 체크</b>를 눌러요. 잘못 눌렀으면 바로 나오는 <b>실행 취소</b>를 누르면 돼요. 기록은 <b>여행 기록</b>에 모여요.</li>
+      <li>휴대폰을 바꿀 때는 <b>여행 기록</b>에서 <b>기록 복사하기</b>를 눌러 카카오톡 나와의 채팅에 보내 두고, 새 기기에서 <b>기록 가져오기</b>에 붙여 넣어요.</li>
+    </ol>
+    <h3 id="legSub" hidden style="font-size:1.05rem;margin:14px 0 4px">그림과 표시의 뜻</h3>
+    <div id="legRows"></div>
+    <button class="btn legClose" style="width:100%;margin-top:16px">닫기</button>
+  </div>
+</div>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:3px solid var(--ink);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav a{font-weight:800;text-decoration:none;color:var(--ink);text-align:center;padding:8px 2px 10px;min-height:72px;display:flex;align-items:center;justify-content:center;font-size:1rem;line-height:1.3;border-right:3px solid var(--ink)}
+html.big nav a{font-size:.85rem;min-height:84px}
+nav a:last-child{border-right:0}nav a[aria-current="page"]{background:var(--main);color:var(--on-main)}
+</style>
+<nav aria-label="메뉴"><div>
+  <a href="#pick">가게<br>추천</a><a href="#shops">전체<br>가게</a><a href="#order">현지<br>주문</a><a href="#record">여행<br>기록</a><a href="#fun">즐길<br>거리</a>
+</div></nav>
+
+<script>
+// ---------- 픽셀 그림 ----------
+const PAL={o:'#3b2414',C:'#a86a2c',c:'#d9a45b',y:'#f6cf4a',Y:'#fde68a',b:'#6b3a1a',k:'#2b2b2b',T:'#f2b705',w:'#bfe3f5',W:'#fff7e0',g:'#56627a',r:'#2a5caa',R:'#6f9be0',e:'#c8453a',S:'#f1c9a0',B:'#7a4a2a'};
+const SPR={
+tart:['....oooooooo....','..ooCcCcCcCcoo..','.oCcyyyyyyyycCo.','oCyyYYyybyyyyyCo','ocyyYyyyyybbyyco','oCyybbyyyyyyyyCo','ocyyyyyyYyyybyco','oCcyyybyyyyyycCo','.oCccyyyyyyccCo.','.oCCcccccccccCo.','..oCCcCcCcCCCo..','...oCCCCCCCCo...','....oooooooo....'],
+tram:['.......kk.......','......k..k......','..kkkkkkkkkkkk..','.kTTTTTTTTTTTTk.','.kTwwTwwTwwTwwk.','.kTwwTwwTwwTwwk.','.kTTTTTTTTTTTTk.','.kWWWWWWWWWWWWk.','.kTTTTTTTTTTTTk.','..kkkkkkkkkkkk..','...kk......kk...'],
+bridge:['gggggggggggggggg','.g..g..g..g..g..','.g..g..g..g..g..','....gggggggg....','..ggg......ggg..','.gg..........gg.','gggggggggggggggg','g..............g','rrrrrrrrrrrrrrrr','rRrRrRrRrRrRrRrR'],
+pal:['....oooooooo....','..ooCcCcCcCcoo..','.oCcyyyyyyyycCo.','oCyyYYyyyyyyyyCo','ocyykyyyyyykyyco','oCyykyyyyyykyyCo','ocyyyyyyyyyyyyco','oCcyyykkkkyyycCo','.oCccyyyyyyccCo.','.oCCcccccccccCo.','..oCCcCcCcCCCo..','...oCCCCCCCCo...','....oooooooo....'],
+oven:['kkkkkkkkkkkk','kWWWWWWWWWWk','kWeWeWWWWWWk','kkkkkkkkkkkk','kWWWWWWWWWWk','kWkkkkkkkkWk','kWkTTTTTTkWk','kWkTyyyyTkWk','kWkTTTTTTkWk','kWkkkkkkkkWk','kWWWWWWWWWWk','kkkkkkkkkkkk','.kk......kk.'],
+trayic:['...oooooooo...','..oCyyyyyyCo..','..oCyYyybyCo..','...oCCCCCCo...','..............','kkkkkkkkkkkkkk','kWWWWWWWWWWWWk','.kkkkkkkkkkkk.'],
+ticket:['kkkkkkkkkkkk','kRRRRRRRRRRk','kRWWWWWWWWRk','kRWkWkkWkWRk','kRWWWWWWWWRk','kRWkkkWkkWRk','kRWWWWWWWWRk','kRRRRRRRRRRk','kkkkkkkkkkkk'],
+mini:['..oooooo..','.oCyyyyCo.','oCyYyybyCo','oCyyyyyyCo','.oCCCCCCo.','..oooooo..'],
+tray:['k......................k','kk....................kk','kkkkkkkkkkkkkkkkkkkkkkkk','krrrrrrrrrrrrrrrrrrrrrrk','.kkkkkkkkkkkkkkkkkkkkkk.'],
+monk:['....kkkk....','...kSSSSk...','..kSSSSSSk..','..kSkSSkSk..','..kSSSSSSk..','...kSSSSk...','..kkBBBBkk..','.kBBBBBBBBk.','kBBBBBBBBBBk','kBBSkBBkSBBk','kBBBBBBBBBBk','.kBBBBBBBBk.','.kBBBBBBBBk.','.kBBBBBBBBk.','..kkk..kkk..'],
+egg:['..kk..','.kWWk.','kWWWWk','kWWWWk','kWWWWk','.kWWk.','..kk..'],
+shirt:['.kk..kk.','kWWkkWWk','kWWWWWWk','.kWWWWk.','.kWWWWk.','.kWWWWk.','.kkkkkk.'],
+yolk:['.kkkk.','kyyyyk','kyYyyk','kyyyyk','.kkkk.'],
+shop:['kkkkkkkkkkkkkkkk','krWrWrWrWrWrWrWk','krWrWrWrWrWrWrWk','kkkkkkkkkkkkkkkk','kWWWWWWWWWWWWWWk','kWkkkkWWWWkkkkWk','kWkwwkWWWWkwwkWk','kWkwwkWkkWkwwkWk','kWkkkkWkbkkkkkWk','kWWWWWWkbkWWWWWk','kWWWWWWkbkWWWWWk','kkkkkkkkkkkkkkkk'],
+shaker:['..kkkk..','.kggggk.','.kkkkkk.','kWWWWWWk','kWccccWk','kWcbcbWk','kWccccWk','kWcbccWk','kWccccWk','kWWWWWWk','.kkkkkk.'],
+cup:['.k.k....','..k.k...','........','kkkkkk..','kWWWWkkk','kWbbWk.k','kWbbWkkk','kWWWWk..','.kkkk...','kkkkkkk.'],
+flame:['...e....','..ee....','..eTe...','.eTTe.e.','.eTyTee.','eTyyyTe.','eTyyyTe.','.eTTTe..'],
+tiara:['......kk......','.....kRRk.....','..k..kTTk..k..','.kTk.kTTk.kTk.','.kTTkTTTTkTTk.','kTTTTTTTTTTTTk','kTeTTTRTTTeTTk','.kkkkkkkkkkkk.'],
+crown:['.k....k....k.','kek..kek..kek','kTk..kTk..kTk','kTTkkTTTkkTTk','kTTTTTTTTTTTk','kTTTTTTTTTTTk','krTTrTTTrTTrk','kTTTTTTTTTTTk','kkkkkkkkkkkkk'],
+empress:['.......kk.......','......kTTk......','.......kk.......','.k....kTTk....k.','kek..kTeeTk..kek','kTTk.kTTTTk.kTTk','kTTTkTTTTTTkTTTk','kTTTTTTTTTTTTTTk','kTrTTeTTTTeTTrTk','kTTTTTTTTTTTTTTk','kkkkkkkkkkkkkkkk'],
+medal:['.rr....rr.','..rr..rr..','...rrrr...','..kkkkkk..','.kMMMMMMk.','kMMmMMMMMk','kMmMMMMMMk','kMMMMMMMMk','kMMMMMMMmk','.kMMMMMMk.','..kkkkkk..'],
+bell:['...kk...','..TTTT..','.TTTTTT.','.TTTTTT.','.TTTTTT.','TTTTTTTT','...kk...'],
+chair:['.kk.......','.kk.......','.kk.......','.kk.......','.kkkkkkkk.','.kkkkkkkk.','.kk....kk.','.kk....kk.','.kk....kk.'],
+stand:['...kk...','...kk...','........','..kkkk..','.k.kk.k.','.k.kk.k.','...kk...','..k..k..','..k..k..'],
+wc:['kkk.....','kkk.....','kkk.....','kkkkkkkk','kkkkkkkk','.kkkkkk.','..kkkk..','.kkkkkk.'],
+list:['kkkkkkkkkk','kkkkkkkkkk','..........','kkkkkkkkkk','kkkkkkkkkk','..........','kkkkkkkkkk','kkkkkkkkkk'],
+talk:['kkkkkkkkkk','kkkkkkkkkk','kkkkkkkkkk','kkkkkkkkkk','kkkkkkkkkk','..kkk.....','..kk......','..k.......'],
+book:['kkkk..kkkk','kkkkk.kkkk','kkkkk.kkkk','kkkkk.kkkk','kkkkk.kkkk','kkkkk.kkkk','kkkkkkkkkk','.kkkk.kkk.']};
+SPR.hk=SPR.tart.map(r=>r.replace(/[bY]/g,'y').replace(/C/g,'c'));
+function spr(name,px,pal){const rows=SPR[name]||name,p=pal||PAL,w=Math.max(...rows.map(r=>r.length));let s='';
+  rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(p[ch])s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${p[ch]==='ink'?'currentColor':p[ch]}"/>`}));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${rows.length}" width="${w*px}" height="${rows.length*px}" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`}
+const INK={k:'ink'};
+const INKONLY=['chair','stand','wc','list','talk','book'];
+const TILE=['aabbbbaa','abbccbba','bbcddcbb','bcdaadcb','bcdaadcb','bbcddcbb','abbccbba','aabbbbaa'];
+const TILEPAL={L:{a:'#1f5fa8',b:'#fffdf5',c:'#f2b705',d:'#fff3c4'},P:{a:'#1d4f9c',b:'#ffffff',c:'#6f9be0',d:'#dfe9f7'}};
+// ---------- 자료 ----------
+const SRC={ts1:['트립스토어: 포르투갈 에그타르트 BEST 3','https://www.tripstore.kr/blog/%ED%8F%AC%EB%A5%B4%ED%88%AC%EA%B0%88-%EC%97%90%EA%B7%B8%ED%83%80%EB%A5%B4%ED%8A%B8-%EC%84%B1%EC%A7%80-%EC%88%9C%EB%A1%80-%ED%98%84%EC%A7%80-%EA%BF%80%ED%8C%81'],
+ts2:['트립스토어: 포르투 에그타르트 BEST 3 비교','https://www.tripstore.kr/blog/%ED%8F%AC%EB%A5%B4%ED%88%AC-%EC%97%90%EA%B7%B8%ED%83%80%EB%A5%B4%ED%8A%B8-%EB%A7%9B%EC%A7%91-3%EB%8C%80-%EB%B9%84%EA%B5%90-%EB%8F%99%EC%84%A0'],
+br:['브런치 스노리: 수도사의 비밀 레시피','https://brunch.co.kr/@snowuribook/62'],
+mrt:['마이리얼트립 커뮤니티: 리스본 나타','https://www.myrealtrip.com/community/posts/29642'],
+tv:['trvlogue: 만테이가리아 vs 파브리카 나타','https://www.trvlogue.com/ko/porto-egg-tart-comparison'],
+po1:['polle: 카스트로 포르투 후기','https://polle.com/place/2dVENg/Castro%20-%20Atelier%20de%20Past%C3%A9is%20de%20Nata'],
+po2:['polle: 나타 스위트 나타 후기','https://polle.com/place/2oiX1f/Nata%20Sweet%20Nata%20-%20Porto%20Ribeira'],
+fd:['The Foodellers: 리스본 나타 가이드','https://thefoodellers.com/trips/europe/portugal/lisbon/best-pasteis-de-nata/'],
+ptL:['Portugal Things: 리스본','https://www.portugalthings.com/best-pastel-de-nata-lisbon/'],
+ptP:['Portugal Things: 포르투','https://www.portugalthings.com/?p=15815'],
+wr:['Where Goes Rose: 포르투','https://www.wheregoesrose.com/best-pastel-de-nata-porto/'],
+pa:['Portoalities: 포르투','https://portoalities.com/pt/melhores-pasteis-nata-porto/'],
+ac:['Accor: 리스본 나타','https://all.accor.com/a/en/limitless/thematics/food-drink/pastel-de-nata-lisbon.html'],
+aw:['Postal: 2026 대회 결과','https://postal.pt/nacional/este-e-o-melhor-pastel-de-nata-de-lisboa-em-2026-ja-ganhou-o-premio-seis-vezes/'],
+hc:['HappyCow: 비건 나타 후기','https://www.happycow.net/reviews/vegannata-lisbon-213942?page=2'],
+gm:['구글맵 후기 (2026-12-19 확인)','https://www.google.com/maps']};
+const GROUPS={A:['오래된 유명 가게','백 년 안팎 된 가게. 건물과 분위기도 볼거리예요'],B:['에그타르트 전문점','에그타르트를 중심으로 하루 종일 구워 내요. 가게에 따라 커피나 다른 음식도 팔아요'],C:['대회에서 인정받은 가게','리스본 에그타르트 대회에서 1등을 했거나 높은 평가를 받은 곳이에요'],D:['색다른 맛','포트와인, 레몬, 초콜릿 같은 맛이 있어요'],E:['달걀·우유 없이 만든 가게','비건 나타를 팔아요. 알레르기에 안전하다는 뜻은 아니에요. 같은 주방에서 다른 재료를 다룰 수 있으니 알레르기가 있다면 꼭 물어보세요']};
+const mapU=(q,id)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+(id?'&query_place_id='+id:'');
+// sweet 1 덜 닮 · 2 보통 · 3 단 편 / rich 1 가벼움 · 2 보통 · 3 진함 / seat y 있음 · few 조금 · n 서서 · ? 확인 못 함
+const S=[
+{id:'belem',c:'L',g:'A',ko:'파스테이스 드 벨렝',pt:'Pastéis de Belém',area:'벨렝, 제로니무스 수도원 옆',year:'1837년',taste:'얇게 부서지는 껍질, 덜 달고 살짝 짭짤한 크림',sweet:1,rich:2,crisp:1,seat:'y',price:'1.60유로 (2026-07)',hours:'8~21시 (월요일 19시)',core:2,
+ tip:'줄이 길어 보여도 빨리 빠집니다. 포장 줄이 따로 있고, 매장에서 따뜻할 때 드시는 편이 좋습니다.',
+ n:[['ts1','푸딩처럼 찰랑거리는 크림, 담백한 단맛'],['br','유명 세 곳 중 최고. 진하면서 가볍다'],['ptL','모든 방문객에게 권하는 1순위']],map:mapU('Pasteis de Belem Lisboa','ChIJW3H9LkXLHg0RZZZttMb27_8')},
+{id:'manL',c:'L',g:'B',ko:'만테이가리아',pt:'Manteigaria',area:'시아두 본점 · 아우구스타 거리',taste:'버터 향의 얇고 바삭한 껍질, 부드럽고 단 크림',sweet:3,rich:2,crisp:1,seat:'n',price:'1.50유로 (2026-07)',hours:'8~24시',core:2,
+ tip:'새 판이 나오면 종을 울립니다. 본점은 좌석 없이 서서 먹는 매장입니다.',
+ n:[['ts1','벨렝보다 껍질이 얇고 바삭하며 크림이 진득하다'],['ptL','거의 완벽한 나타'],['gm','벨렝보다 낫다는 의견과 너무 상업적이라는 의견이 함께 있음']],map:mapU('Manteigaria Chiado Lisboa','ChIJcxYntH80GQ0RX2Him1Z7r-g')},
+{id:'fabL',c:'L',g:'B',ko:'파브리카 다 나타',pt:'Fábrica da Nata',area:'헤스타우라도르스 광장 · 아우구스타 거리',taste:'가볍고 매우 바삭한 껍질, 진하고 묵직한 크림',sweet:2,rich:3,crisp:1,seat:'y',price:'1.50유로',hours:'7~23시',core:2,
+ tip:'좌석이 넉넉하고 샌드위치와 키슈도 팝니다. 포트와인과 함께 주문할 수 있습니다.',
+ n:[['mrt','유명 세 곳 중 광장점이 가장 맛있었다'],['ts1','부드러운 크림, 은은한 단맛'],['ptL','껍질이 가볍고 크림이 진하다']],map:mapU('Fabrica da Nata Restauradores Lisboa','ChIJK7Zl34AzGQ0R-jUI1Y3hR5g')},
+{id:'casL',c:'L',g:'B',ko:'카스트로',pt:'Castro – Atelier de Pastéis de Nata',area:'시아두, 가헤트 거리',taste:'얇은 버터 껍질, 살짝 묽은 크림, 캐러멜 향 윗면',sweet:2,rich:2,seat:'?',price:'1.70유로 (2026-07)',hours:'8:30~22시',core:1,
+ tip:'12월 24일 단축 영업, 25일 휴무로 구글맵에 표시되어 있습니다.',
+ n:[['ptL','맛과 식감의 균형이 뛰어남. 목록 중 가장 비쌈'],['gm','윗면이 브륄레처럼 진하게 구워져 있다']],map:mapU('Castro Atelier de Pasteis de Nata Lisboa','ChIJNXxyc841GQ0RAC61hpaHkWw')},
+{id:'aloma',c:'L',g:'C',ko:'알로마',pt:'Pastelaria Aloma',area:'캄푸 드 오리크 본점',year:'1943년',taste:'또렷하게 바삭한 껍질, 과하지 않은 단맛, 은은한 레몬',sweet:1,rich:2,seat:'y',price:'1.40유로 (2026-07)',hours:'7~20:30',core:2,
+ tip:'2024~2026년 대회 3년 연속 우승, 통산 6회입니다. 28번 트램 종점 동네에 있습니다.',
+ n:[['fd','수상 경력의 전통파. 본점 방문 추천'],['ptL','속이 넉넉하고 윗면이 잘 구워짐. 방문 때는 따뜻하지 않았음'],['aw','2026년 대회 우승']],map:mapU('Pastelaria Aloma Campo de Ourique','ChIJz-ogR2czGQ0R7KejjDrMTnE')},
+{id:'santo',c:'L',g:'C',ko:'산투 안토니우',pt:'Pastelaria Santo António',area:'알파마, 상 조르즈 성 가는 길',taste:'가볍고 바삭한 껍질, 넉넉한 크림, 은은한 레몬',sweet:1,rich:2,crisp:1,seat:'few',price:'1.40유로',hours:'8~19시',core:1,
+ tip:'언덕길에 있습니다. 성에 올라가는 길에 들르면 편합니다. 2019년 대회 우승점입니다.',
+ n:[['ptL','벨렝을 빼면 리스본 최애'],['gm','만테이가리아만큼 맛있고 훨씬 한가하다']],map:mapU('Pastelaria Santo Antonio Lisboa','ChIJ3TX9oHc0GQ0RtHv1DU1HRq0')},
+{id:'nacional',c:'L',g:'A',ko:'콘페이타리아 나시오날',pt:'Confeitaria Nacional',area:'바이샤, 피게이라 광장',year:'1829년',taste:'개성보다 정석에 가까운 클래식',sweet:null,rich:null,seat:'y',price:'',hours:'8~20시',core:0,
+ tip:'2층에 앉을 자리가 있습니다.',n:[['fd','가장 특별하진 않지만 전통적인 한 개. 2층 좌석 추천']],map:mapU('Confeitaria Nacional Lisboa','ChIJvYd_nHg0GQ0R4705aijT_s4')},
+{id:'versailles',c:'L',g:'A',ko:'베르사유',pt:'Pastelaria Versailles',area:'살다냐 근처',year:'1922년',taste:'전통적. 껍질이 유난히 두껍다는 후기',sweet:null,rich:null,crisp:1,seat:'y',price:'',hours:'7:15~22시',core:0,
+ tip:'나타 전문점은 아닙니다. 안에 앉아 다른 과자와 함께 드시는 곳입니다.',n:[['fd','역사 카페에서 먹는 한 개'],['gm','페이스트리 층이 두꺼워 아주 바삭하다']],map:mapU('Pastelaria Versailles Lisboa','ChIJvYluzAkzGQ0RsaEAJkSsdTk')},
+{id:'bread',c:'L',g:'C',ko:'브레드 앤 프렌즈',pt:'Bread & Friends',area:'마르케스, EPIC SANA 호텔 안',taste:'두껍고 바삭한 껍질, 진하고 밀도 있는 크림',sweet:2,rich:3,seat:'?',price:'1.50유로',hours:'',core:0,
+ tip:'상온으로 냅니다.',n:[['ptL','커피와 함께 먹기 좋은 곳'],['ac','최근 대회에서 높이 평가된 신예']],map:mapU('Bread and Friends Marques Lisboa','ChIJ9dObLMEzGQ0RnxuAE3pEzHI')},
+{id:'natelier',c:'L',g:'D',ko:'나텔리에',pt:"Nat'elier",area:'바이샤, 산타 주스타 거리 87',taste:'크렘 브륄레, 두바이 초콜릿, 티라미수 맛. 비건 맛도 있음',sweet:3,rich:2,seat:'?',price:'1.60유로 (2026-07)',hours:'',core:1,
+ tip:'만들기 수업도 엽니다.',n:[['ptL','껍질이 얇고 살짝 쫄깃. 투박한 모양이지만 맛이 진함']],map:mapU('Natelier Pastel de Nata Lisboa','ChIJWUxHT3Q1GQ0Rk9z9r4pmbrc')},
+{id:'vegan',c:'L',g:'E',ko:'나타 비건',pt:'A Carioca – Nata Vegan',area:'시아두, 미제리코르디아 거리',taste:'비건 나타. 크림이 원조보다 단단한 편',sweet:1,rich:1,seat:'few',price:'비건 2유로 (후기 기준)',hours:'9~23시',core:0,
+ tip:'만테이가리아 본점 바로 근처입니다. 12월 25일 휴무로 표시되어 있습니다.',n:[['gm','크림이 젤리에 가깝게 단단하고 덜 달다'],['hc','원조와 거의 같다는 평이 다수']],map:mapU('A Carioca Nata Vegan Lisboa','ChIJU0P5qH80GQ0Rh3KWqouRuqc')},
+{id:'casP',c:'P',g:'B',ko:'카스트로',pt:'Castro – Atelier de Pastéis de Nata',area:'모지뉴 다 실베이라 거리 61',taste:'얇고 바삭한 버터 껍질, 넉넉하고 살짝 묽은 크림',sweet:1,rich:2,crisp:1,seat:'few',price:'1.60유로 (2025-02)',hours:'8~22시',core:2,
+ tip:'좌석이 적어 서서 먹게 될 수 있습니다. 포장 상자가 예뻐 선물용으로 좋습니다.',
+ n:[['po1','덜 달고 바삭하며 기름지지 않다. 개인 1등'],['po1','가장자리가 가장 바삭하고 크림에 밀도가 있다'],['ptP','포르투 1위']],map:mapU('Castro Atelier de Pasteis de Nata Porto','ChIJL6KnMVVlJA0RaEeJAih-CUU')},
+{id:'manP1',c:'P',g:'B',ko:'만테이가리아 클레리구스점',pt:'Manteigaria',area:'클레리구스 탑 옆',taste:'버터 향이 진하고 얇은 껍질, 부드럽고 단 크림',sweet:3,rich:2,crisp:1,seat:'n',price:'1.40유로 (2025)',hours:'8~24시',core:2,
+ tip:'좌석이 없는 포장 위주 매장입니다.',n:[['tv','바삭한 껍질과 달달한 속. 단맛은 여기가 가장 좋다'],['wr','포르투 공동 1위'],['ts2','가장 바삭']],map:mapU('Manteigaria Clerigos Porto','ChIJEZ6T3_5lJA0RK-OYoZM1awA')},
+{id:'manP2',c:'P',g:'B',ko:'만테이가리아 볼량점',pt:'Manteigaria',area:'볼량 시장 옆',taste:'버터 향이 진하고 얇은 껍질, 부드럽고 단 크림',sweet:3,rich:2,crisp:1,seat:'y',price:'1.40유로 (2025)',hours:'8~21시',core:1,
+ tip:'카페와 함께 있어 앉아서 먹을 수 있습니다.',n:[['pa','얇고 바삭한 껍질과 섬세한 크림'],['wr','포르투 공동 1위']],map:mapU('Manteigaria Bolhao Porto','ChIJr7iYO-VkJA0RJ7GCz-JcmOw')},
+{id:'fabP',c:'P',g:'B',ko:'파브리카 다 나타',pt:'Fábrica da Nata',area:'산타 카타리나 거리 331',taste:'바닥까지 단단한 버터 껍질, 부드럽고 진한 크림',sweet:2,rich:3,crisp:1,seat:'y',price:'1.30~1.40유로',hours:'8~22시',core:2,
+ tip:'2층에 좌석이 넓습니다. 포장은 6개부터 됩니다. 단맛은 후기마다 평가가 갈립니다.',
+ n:[['tv','만테이가리아보다 기름지고 덜 달다'],['ts2','묵직하고 달콤한 크림'],['wr','포르투 공동 1위']],map:mapU('Fabrica da Nata Porto','ChIJpTwySeVkJA0RTGYpup_hXow')},
+{id:'nlis',c:'P',g:'B',ko:'나타 리스보아',pt:'Nata Lisboa',area:'산타 카타리나 거리 506 · 꽃의 거리',taste:'살짝 짭짤한 껍질, 달걀 향이 약한 크림',sweet:2,rich:2,seat:'y',price:'1.40유로 (2024)',hours:'',core:0,
+ tip:'평가가 갈리는 가게입니다. 브런치도 팝니다.',n:[['po2','담백한 나타로 추천'],['wr','그저 그랬다. 식었거나 데운 것을 받음'],['gm','크렘브륄레 같은 질감이고 꽤 달다는 후기도 있음']],map:mapU('Nata Lisboa Santa Catarina Porto','ChIJDfCJo_pkJA0Re2cjbY5rdCU')},
+{id:'nsn',c:'P',g:'B',ko:'나타 스위트 나타',pt:'Nata Sweet Nata',area:'히베이라 강변 · 꽃의 거리',taste:'바삭한 껍질, 덜 달고 달걀 향이 강한 크림',sweet:1,rich:2,crisp:1,seat:'few',price:'1.30유로 (2024)',hours:'',core:0,
+ tip:'강변점은 전망이 좋지만 안이 좁습니다.',n:[['po2','강가 전망. 덜 달고 달걀 향이 가장 강하다'],['ptP','단맛과 노른자가 더 있었으면. 가성비 좋음']],map:mapU('Nata Sweet Nata Porto Ribeira','ChIJTaXK6kZlJA0RBt9SOMFCfJk')},
+{id:'bolhao',c:'P',g:'A',ko:'콘페이타리아 두 볼량',pt:'Confeitaria do Bolhão',area:'볼량 시장 앞, 포르모자 거리 339',year:'100년 이상',taste:'달고 가볍고 껍질이 잘 살아 있음',sweet:3,rich:1,seat:'?',price:'1유로 (시점 불명)',hours:'',core:1,
+ tip:'시장 구경과 함께 들르기 좋습니다.',n:[['wr','가장 맛있는 축에 든다']],map:mapU('Confeitaria do Bolhao Porto','ChIJHwmaJuVkJA0RDHSt2n2rHfc')},
+{id:'ribeiro',c:'P',g:'A',ko:'파다리아 히베이루',pt:'Padaria Ribeiro',area:'길례르므 고메스 페르난데스 광장',year:'1878년',taste:'아주 바삭한 껍질, 달고 옛날식인 크림',sweet:3,rich:2,crisp:1,seat:'?',price:'1.10유로 (2024)',hours:'',core:0,
+ tip:'평가가 갈리는 가게입니다. 상온으로 냅니다.',n:[['ptP','좋아하는 곳. 가장 저렴'],['wr','11곳 중 꼴찌']],map:mapU('Padaria Ribeiro Porto','ChIJK8Y1lOJkJA0R4sNNaUzAaFo')},
+{id:'douro',c:'P',g:'D',ko:'나타스 도루',pt:"Natas D'Ouro",area:'사 다 반데이라 거리 · 가이아 강변',taste:'포트와인, 레몬, 오렌지, 초콜릿 맛',sweet:null,rich:null,seat:'?',price:'맛 나타 1.10유로 (시점 불명)',hours:'8:30~20시',core:1,
+ tip:'레몬 맛 추천이 많습니다. 포트와인 맛은 기대보다 약하다는 후기가 있습니다.',n:[['wr','레몬 맛 추천'],['pa','레몬의 은은한 향이 느끼함을 잡아 준다'],['gm','껍질이 바삭하다 못해 딱딱하다는 평도 있음']],map:mapU("Natas D'Ouro Porto",'ChIJsctn9ORkJA0RQWwDN09R5s0')},
+{id:'vegana',c:'P',g:'E',ko:'베가나 바이 텐투갈',pt:'Vegana by Tentúgal',area:'본핑',taste:'비건 나타. 부드러운 크림과 바삭한 껍질',sweet:null,rich:null,seat:'?',price:'1.50유로',hours:'',core:0,tip:'',n:[['wr','포르투 최고의 비건 나타']],map:mapU('Vegana by Tentugal Porto','ChIJmdX4qe9kJA0RqFovKR4dwRc')}
+];
+
+// 화장실: 후기에서 확인된 곳만 적음. 나머지는 '아직 몰라요'
+const WC={};
+const SEATNOTE={};
+const PH=[
+['에그타르트 주문',[['에그타르트 하나 주세요','Um pastel de nata, por favor.'],['에그타르트 두 개 주세요','Dois pastéis de nata, por favor.'],['여기서 먹을게요','Para comer aqui.'],['포장해 주세요','Para levar, por favor.'],['여섯 개 한 상자 포장해 주세요','Uma caixa de seis, para levar.'],['계피 가루 뿌려 주세요','Com canela, por favor.']]],
+['마실 것',[['커피(에스프레소) 한 잔 주세요','Um café, por favor.'],['우유 많은 커피 한 잔 주세요','Um galão, por favor.'],['카페인 없는 커피 주세요','Um descafeinado, por favor.'],['차 한 잔 주세요','Um chá, por favor.']]],
+['그 밖에',[['화장실이 어디예요?','Onde é a casa de banho?'],['계산서 주세요','A conta, por favor.'],['감사합니다 (여성이 말할 때)','Obrigada.'],['감사합니다 (남성이 말할 때)','Obrigado.']]],
+['재료·알레르기',[['이것에 달걀이나 우유가 들어가요?','Isto tem ovo ou leite?'],['음식 알레르기가 있어요','Tenho uma alergia alimentar.']]]];
+/*EXTRA*/
+const EXTRA={"belem": {"seat": "y", "seatNote": "타일로 꾸민 방이 여러 개 이어져 있어 앉을 자리가 아주 많습니다.", "seatUrl": "https://www.europeforvisitors.com/europe/countries/portugal/pasteis-de-belem.htm", "wc": "y", "wcNote": "매장 안에 화장실이 있고, 계단 없이 갈 수 있다고 합니다.", "wcUrl": "https://www.tur4all.com/resources/pasteis-de-belem", "access": "옆쪽 출입구에는 턱이 없고, 안에서는 휠체어로도 다닐 수 있다고 합니다.", "queue": "오전 10시부터 오후 5시까지가 가장 붐빕니다. 아침 9시 전이나 저녁 6시 이후가 한가합니다."}, "manL": {"seat": "n", "seatNote": "시아두 본점은 의자와 탁자가 없어 서서 먹습니다.", "seatUrl": "https://www.tour.ne.jp/w_review/LIS/restaurant/spot/115573/", "wc": "y", "wcNote": "아우구스타 거리 지점에 화장실이 있습니다. 관리가 아쉽다는 구글 지도 후기가 있습니다. 시아두 본점은 확인하지 못했습니다.", "queue": "갓 구운 것이 나오면 종이 울리고 줄이 생깁니다. 줄은 길지 않은 편입니다."}, "fabL": {"seat": "y", "seatNote": "광장 지점은 안에 소파 자리와 바깥 자리가 있습니다. 아우구스타 거리 지점은 2층에 자리가 있습니다.", "seatUrl": "https://lifecooler.com/artigo/comer/fbrica-da-nata/447845", "access": "아우구스타 거리 지점은 앉는 자리가 2층입니다.", "queue": "붐빌 때가 있지만 줄이 빨리 줄어듭니다."}, "casL": {"seat": "few", "seatNote": "탁자가 세 개뿐입니다. 서서 먹을 수도 있습니다.", "seatUrl": "https://www.timeout.pt/lisboa/pt/noticias/os-pasteis-de-nata-do-castro-chegaram-a-lisboa-para-serem-os-melhores-da-cidade-012522"}, "aloma": {"seat": "y", "seatNote": "안과 바깥에 자리가 있다는 구글 지도 후기가 있습니다. 자리 수는 확인하지 못했습니다."}, "santo": {"seat": "y", "seatNote": "위층에 탁자와 의자가 있습니다.", "seatUrl": "https://www.timeout.pt/lisboa/pt/restaurantes/pastelaria-santo-antonio", "access": "성으로 올라가는 오르막길 중간에 있고, 앉는 자리는 위층입니다.", "queue": "금방 붐빕니다. 아침 일찍 가면 줄을 피할 수 있습니다."}, "nacional": {"seat": "y", "seatNote": "위층에 직원이 주문을 받는 자리가 있고, 1층에도 자리가 조금 있습니다.", "seatUrl": "https://wanderlog.com/place/details/885312", "access": "앉는 자리는 위층이라 계단을 한 층 올라가야 합니다.", "queue": "점심 무렵에 손님이 많습니다."}, "versailles": {"seat": "y", "seatNote": "자리에 앉으면 직원이 가져다주는 넓은 카페입니다. 붐비면 자리를 기다릴 수 있다는 구글 지도 후기가 있습니다."}, "bread": {"seat": "y", "seatNote": "안에 탁자가 있습니다.", "seatUrl": "https://www.timeout.pt/lisboa/pt/noticias/na-nova-padaria-da-cidade-o-fabrico-e-feito-a-vista-de-todos-122121", "hours": "7:30~20시"}, "natelier": {"seat": "y", "seatNote": "위층에 앉는 자리가 있고, 바깥 자리도 있습니다.", "seatUrl": "https://wanderlog.com/place/details/10110124", "access": "앉는 자리가 위층에 있습니다.", "hours": "9~22시"}, "vegan": {"seat": "few", "seatNote": "안에는 자리가 거의 없고 바깥에 몇 자리뿐입니다. 포장이 편합니다.", "seatUrl": "https://spinach.guide/venues/vegan-nata-chiado-40662/"}, "casP": {"seat": "few", "seatNote": "안에 탁자가 세 개쯤이고 창가와 바깥에 자리가 조금 있습니다.", "seatUrl": "https://wanderlog.com/place/details/484186", "queue": "늘 붐빕니다. 아침 일찍 가면 덜 기다립니다."}, "manP1": {"seat": "n", "seatNote": "의자가 없습니다. 벽 쪽 선반에 올려놓고 서서 먹거나 포장합니다.", "seatUrl": "https://www.trvlogue.com/ko/porto-egg-tart-comparison"}, "manP2": {"seat": "y", "seatNote": "옆의 카페와 자리를 같이 씁니다. 붐빌 때는 자리가 꽉 찹니다.", "seatUrl": "https://wanderlog.com/place/details/373360", "wc": "y", "wcNote": "자리를 같이 쓰는 옆 카페에 화장실이 있다고 합니다.", "wcUrl": "https://laptopfriendlycafe.com/cafes/porto/delta-the-coffee-house-experience-porto", "access": "휠체어로 들어갈 수 있는 입구가 있다고 합니다.", "queue": "줄이 길 때가 많지만 빨리 줄어듭니다."}, "fabP": {"seat": "y", "seatNote": "2층에 넓은 자리와 소파 자리가 많습니다.", "seatUrl": "https://www.wheregoesrose.com/best-pastel-de-nata-porto/", "wcNote": "이 지점은 확인하지 못했습니다. 상벤투 역 앞 지점에는 화장실이 있다는 블로그 글이 있습니다.", "access": "자리가 주로 2층입니다. 안에 엘리베이터가 있다는 후기가 한 건 있습니다.", "queue": "붐비지만 오래 기다리지는 않습니다."}, "nlis": {"seat": "y", "seatNote": "산타 카타리나 지점은 안에 앉을 수 있습니다. 꽃의 거리 지점은 더 작고 바깥 자리가 있습니다.", "seatUrl": "https://www.wheregoesrose.com/best-pastel-de-nata-porto/"}, "nsn": {"seat": "?", "seatNote": "안이 좁다는 후기만 있습니다. 앉는 자리가 있는지는 확인하지 못했습니다.", "hours": "9~21시"}, "bolhao": {"seat": "y", "seatNote": "작은 탁자가 서른 개쯤 있습니다. 붐벼서 옆 사람과 붙어 앉게 됩니다.", "seatUrl": "https://wanderlog.com/place/details/36462", "wc": "y", "wcNote": "화장실이 있습니다. 깨끗하지 않았다는 후기가 있습니다.", "wcUrl": "https://wanderlog.com/place/details/36462", "access": "앉아서 먹는 곳은 빵 파는 곳과 다른 층에 있습니다.", "queue": "늘 붐빕니다. 평일 아침이 비교적 한가합니다.", "hours": "6~20시 (토요일 19시, 일요일 쉼)"}, "ribeiro": {"seat": "y", "seatNote": "바깥에 탁자가 있고 안에서도 먹을 수 있다는 구글 지도 후기가 있습니다. 앉아서 주문하면 느리다는 후기도 있습니다.", "queue": "하루 종일 붐비는 편입니다.", "hours": "8~20시"}, "douro": {"seat": "y", "seatNote": "사 다 반데이라 거리 지점은 바깥 자리가 많고, 가이아 강변 지점도 넓은 바깥 자리가 있습니다.", "seatUrl": "https://shopinporto.porto.pt/loja/deliciosos-momentos-lda-natas-douro/?lang=en"}, "vegana": {"seat": "?", "seatNote": "탁자가 있다는 후기가 있지만, 주소와 영업 여부가 자료마다 달라 확실하지 않습니다.", "access": "주소와 영업 여부가 자료마다 다릅니다. 가기 전에 구글 지도에서 문을 열었는지 확인하세요."}};
+for(const s of S){const x=EXTRA[s.id]||{};s.hSrc=s.hours?'gm':x.hours?'x':'';if(x.seat)s.seat=x.seat;if(x.hours&&!s.hours)s.hours=x.hours;s.x=x;if(x.seatNote)SEATNOTE[s.id]=x.seatNote;if(x.wc)s.wc=x.wc;if(x.wcNote)WC[s.id]=x.wcNote}
+const CRISP={belem:3,manL:3,fabL:3,casL:2,aloma:2,santo:3,versailles:3,bread:3,natelier:1,vegan:2,casP:3,manP1:3,manP2:3,fabP:3,nlis:2,nsn:3,bolhao:2,ribeiro:3,douro:3,vegana:2};
+const PRIZE={aloma:'대회 1등 6번 (2026년 포함)',santo:'대회 1등 (2019년)'};
+// 여행객 추천도(자체 추천도): 읽은 글들이 얼마나 강하게 권하는지 (5 여러 글의 1순위·대회 1등 / 4 한 글의 1순위나 여러 글의 호평 / 3 소개됨 / 2 평가 갈림)
+const TARTS={belem:5,manL:5,aloma:5,santo:5,fabL:4,casL:4,nacional:3,versailles:3,bread:3,natelier:3,vegan:3,casP:5,manP1:5,fabP:5,manP2:4,bolhao:4,nsn:3,douro:3,vegana:3,nlis:2,ribeiro:2};
+const GREY={o:'#b3a894',C:'#d6cdbd',c:'#e4dccd',y:'#efe9dd',Y:'#efe9dd',b:'#d6cdbd'};
+const TMEAN={5:'많은 사람이 첫손에 꼽아요',4:'여러 사람이 권해요',3:'소개된 가게예요',2:'좋다는 사람과 아니라는 사람이 갈려요'};
+const tartRow=n=>[1,2,3,4,5].map(i=>spr('tart',2,i<=n?PAL:GREY)).join('');
+const FLAT=PH.flatMap(g=>g[1]),byId=Object.fromEntries(S.map(s=>[s.id,s]));
+
+// ---------- 지점별 정보 · 정확성 보정 (QA 반영) ----------
+// 카드의 값·시간·자리·화장실은 branch에 적은 지점 기준. 다른 지점은 따로 적음
+const BR={
+ manL:{branch:'시아두 본점 (로레투 거리)',others:[{name:'아우구스타 거리 지점',note:'화장실이 있다는 구글 지도 후기가 있어요. 관리가 아쉽다는 평도 있어요.',map:mapU('Manteigaria Rua Augusta Lisboa','ChIJK1ToqQ41GQ0RCsk4nxl42os')}]},
+ fabL:{branch:'헤스타우라도르스 광장 지점',others:[{name:'아우구스타 거리 지점',note:'앉는 자리가 2층에 있어요. 여는 시간 8~23시 (구글 지도 2026년 12월 19일 확인).',map:mapU('Fabrica da Nata Rua Augusta Lisboa','ChIJtcBGmHg0GQ0Rs2Bxbnkz50Q')}]},
+ casL:{branch:'시아두 가헤트 거리 지점',note:'리스본에 다른 지점도 있어요. 이 카드의 정보는 가헤트 거리 지점 기준이에요.'},
+ fabP:{branch:'산타 카타리나 거리 331 지점',others:[{name:'상벤투 역 앞 지점',note:'화장실이 있다는 블로그 글이 있어요.',map:mapU('Fabrica da Nata Sao Bento Porto')}]},
+ nlis:{branch:'산타 카타리나 거리 506 지점',others:[{name:'꽃의 거리 지점',note:'더 작은 가게이고 바깥 자리가 있어요.',map:mapU('Nata Lisboa Rua das Flores Porto')}]},
+ nsn:{branch:'히베이라 강변 지점',others:[{name:'꽃의 거리 지점',note:'',map:mapU('Nata Sweet Nata Rua das Flores Porto')}]},
+ douro:{branch:'사 다 반데이라 거리 지점',note:'번지수가 자료마다 달라요(148번지, 115번지). 길 찾기는 구글 지도에 표시된 자리로 안내해요.',others:[{name:'가이아 강변 지점',note:'넓은 바깥 자리가 있다는 안내 글이 있어요.',map:mapU("Natas D'Ouro Gaia",'ChIJfRokaiBlJA0Re1ZsuZLXTes')}]}};
+Object.assign(byId.manL,{area:'시아두, 로레투 거리',wc:'?'});WC.manL='시아두 본점에 화장실이 있는지는 확인하지 못했습니다. 아우구스타 거리 지점에는 화장실이 있다는 구글 지도 후기가 있습니다.';
+Object.assign(byId.fabL,{area:'헤스타우라도르스 광장',tip:'광장 지점은 좌석이 넉넉합니다. 샌드위치와 키슈도 팔고, 포트와인과 함께 주문할 수 있습니다.'});byId.fabL.x.access='';SEATNOTE.fabL='광장 지점은 안에 소파 자리와 바깥 자리가 있습니다.';
+Object.assign(byId.nlis,{area:'산타 카타리나 거리 506',hours:'월·수 8~17시, 화 8~17:30, 목 8~15시, 금·토 8~23시, 일 8~21시',hSrc:'gm'});SEATNOTE.nlis='산타 카타리나 지점은 안에 앉을 수 있습니다.';
+byId.nsn.area='히베이라 강변';
+Object.assign(byId.douro,{area:'사 다 반데이라 거리',seat:'?'});SEATNOTE.douro='바깥 자리가 많다는 안내 글이 있지만, 그 글에 적힌 번지(115번지)가 구글 지도 주소(148번지)와 달라 이 지점 이야기인지 확실하지 않습니다.';
+
+// ---------- 저장 (이 기기에만) ----------
+// 기존 형식 그대로: nata-log-v1 = {가게id:{ate,at,memo}}, nata-prefs-v1 = {city,taste,big,seen,best,total, …새 항목 tastes,needs,introSeen,orders}
+const KEY='nata-log-v1';let log={},prefs={};
+try{log=JSON.parse(localStorage.getItem(KEY))||{};prefs=JSON.parse(localStorage.getItem('nata-prefs-v1'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(log));localStorage.setItem('nata-prefs-v1',JSON.stringify(prefs))}catch(e){}};
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const ate=s=>!!(log[s.id]&&log[s.id].ate);
+const cityName=c=>c==='L'?'리스본':'포르투';
+const dateKo=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?`${+m[2]}월 ${+m[3]}일`:''};
+
+// ---------- 추천 조건 ----------
+// 미확인 정보는 조건에 맞지 않는 것으로 침
+const COND={
+ light:{lab:'덜 단 맛',ok:s=>s.sweet===1,yes:()=>'덜 단 편이에요',no:s=>s.sweet==null?'단맛 정보 미확인':'덜 단 편은 아니에요'},
+ crisp:{lab:'바삭한 식감',ok:s=>CRISP[s.id]>=2,yes:s=>CRISP[s.id]===3?'껍질이 아주 바삭해요':'껍질이 바삭해요',no:s=>CRISP[s.id]==null?'바삭함 정보 미확인':'껍질이 부드러운 편이에요'},
+ rich:{lab:'진한 크림',ok:s=>s.rich===3,yes:()=>'크림이 진해요',no:s=>s.rich==null?'크림 정보 미확인':'크림이 진한 편은 아니에요'},
+ fun:{lab:'색다른 맛',ok:s=>s.g==='D',yes:()=>'색다른 맛이 있어요',no:()=>'색다른 맛은 없어요'},
+ seat:{lab:'앉을 수 있는 곳',ok:s=>s.seat==='y'||s.seat==='few',yes:s=>s.seat==='few'?'앉는 자리가 조금 있어요':'앉는 자리가 있어요',no:s=>s.seat==='n'?'서서 먹는 곳이에요':'자리 정보 미확인'},
+ wc:{lab:'화장실 있는 곳',ok:s=>s.wc==='y',yes:()=>'화장실이 있어요',no:s=>s.wc==='n'?'화장실이 없어요':'화장실 정보 미확인'}};
+const pickList=a=>Array.isArray(a)?a.filter((k,i)=>COND[k]&&a.indexOf(k)===i):[];
+const st={city:prefs.city==='P'?'P':'L',tastes:prefs.tastes?pickList(prefs.tastes):pickList(prefs.taste?[prefs.taste]:[]),needs:pickList(prefs.needs),zoom:'all'},openIds=new Set();
+const savePick=()=>{prefs.tastes=st.tastes;prefs.needs=st.needs;prefs.taste=st.tastes[0]||'';save()};
+const conds=()=>[...st.tastes,...st.needs];
+const rankSort=(a,b)=>TARTS[b.id]-TARTS[a.id]||b.core-a.core;
+// 조건을 더 강하게 만족하면 위로 (지금은 '아주 바삭')
+const strong=(s,cs)=>cs.filter(c=>c==='crisp'&&CRISP[s.id]===3).length;
+function picks(){const cs=conds(),all=S.filter(s=>s.c===st.city&&s.g!=='E'),here=all.filter(s=>!ate(s));
+  if(!cs.length)return {cs,list:here.slice().sort(rankSort).slice(0,3).map(s=>({s,kind:'top'})),full:0,part:0,here:here.length};
+  const sc=here.map(s=>({s,hit:cs.filter(c=>COND[c].ok(s)),miss:cs.filter(c=>!COND[c].ok(s))}));
+  const full=sc.filter(x=>!x.miss.length).sort((a,b)=>strong(b.s,cs)-strong(a.s,cs)||rankSort(a.s,b.s));
+  const part=sc.filter(x=>x.miss.length&&x.hit.length).sort((a,b)=>b.hit.length-a.hit.length||strong(b.s,cs)-strong(a.s,cs)||rankSort(a.s,b.s));
+  const list=[...full.slice(0,3).map(x=>({...x,kind:'full'})),...(full.length<3?part.slice(0,3-full.length).map(x=>({...x,kind:'part'})):[])];
+  return {cs,list,full:full.length,part:list.filter(x=>x.kind==='part').length,here:here.length}}
+function whyHTML(x){const s=x.s;
+  if(x.kind==='top')return `<p class="why"><b>추천 이유</b><span>${TARTS[s.id]>=4?'여행객 추천도가 높은 곳이에요':'아직 안 가 본 곳 중에서 골랐어요'}</span></p>`;
+  if(x.kind==='full')return `<p class="why"><b>고른 조건에 모두 맞아요</b><span>${x.hit.map(c=>COND[c].yes(s)).join(' · ')}</span></p>`;
+  return `<p class="why part"><b>일부 조건만 맞아요</b><span>맞는 것: ${x.hit.map(c=>COND[c].yes(s)).join(' · ')}</span><span>안 맞는 것: ${x.miss.map(c=>COND[c].no(s)).join(' · ')}</span></p>`}
+
+// ---------- 가게 카드 ----------
+const SEAT={y:['chair','앉는 자리 있음'],few:['chair','앉는 자리 적음'],n:['stand','서서 먹는 곳'],'?':['chair','자리 정보 미확인']};
+const meter=(v,lab)=>v==null?'<span>후기로 확인하지 못했어요</span>':`<div class="meter">${[1,2,3].map(i=>`<i class="${i<=v?'f':''}"></i>`).join('')}<span>${lab[v-1]}</span></div>`;
+function priceTxt(p){if(!p)return '값 정보 미확인';const m=/^(.*?)\s*\(([^)]*)\)\s*$/.exec(p),base=m?m[1]:p,t=m?m[2]:'',d=/^(\d{4})-(\d{2})$/.exec(t);
+  const w=d?`${d[1]}년 ${+d[2]}월 기준`:/^\d{4}$/.test(t)?`${t}년 기준`:t==='후기 기준'?'후기 기준, 확인 시점 모름':'확인 시점 모름';
+  return `${esc(base)} <small class="when">(${w})</small>`}
+const hoursTxt=s=>s.hours?`${esc(s.hours)} <small class="when">(${s.hSrc==='gm'?'구글 지도 2026년 12월 19일 확인':'조사한 글 기준, 확인 시점 모름'})</small>`:'여는 시간 정보 미확인';
+const tarts=n=>`<button class="tarts" data-leg="tart" aria-label="여행객 추천도 5점 중 ${n}점. ${TMEAN[n]}. 누르면 설명이 나옵니다">${tartRow(n)}</button>`;
+const WHYS=new Map();
+function card(s,o){const L=log[s.id]||{},open=openIds.has(s.id),seat=SEAT[s.seat]||SEAT['?'],x=s.x||{},b=BR[s.id]||{},n=TARTS[s.id];
+  return `<article class="box card${L.ate?' ate':''}" data-id="${s.id}" data-list="${o.list}" data-num="${o.num||0}">
+  <div class="head">${o.num?`<span class="cnum" aria-label="${o.num}번">${o.num}</span>`:''}<div><h3>${esc(s.ko)}</h3><p class="pt" lang="pt">${esc(s.pt)}</p><p class="branch">위치: ${esc(b.branch||s.area)}</p></div>${L.ate?'<span class="atebadge">방문 완료</span>':''}</div>
+  ${o.why||''}
+  <div class="rec">${tarts(n)}<span><b>여행객 추천도 ${n}/5</b> ${TMEAN[n]}</span></div>
+  <div class="info"><dl class="facts"><dt>값</dt><dd>${priceTxt(s.price)}</dd><dt>여는 시간</dt><dd>${hoursTxt(s)}</dd></dl>
+    <div class="pictos">
+      <button class="pic${s.seat==='?'?' unk':''}" data-leg="seat">${spr(seat[0],3,INK)}<span>${seat[1]}</span></button>
+      <button class="pic${s.wc==='y'?'':' unk'}" data-leg="wc">${spr('wc',3,INK)}<span>${s.wc==='y'?'화장실 있음':s.wc==='n'?'화장실 없음':'화장실 정보 미확인'}</span></button>
+    </div></div>
+  <div class="index"><h4>어떤 맛인가요? <small>(후기 기반)</small></h4>${PRIZE[s.id]?`<span class="prize">${PRIZE[s.id]}</span>`:''}<p>${esc(s.taste)}</p>
+    <div class="meters"><span>바삭함</span>${meter(CRISP[s.id],['부드러운 편','바삭','아주 바삭'])}<span>크림</span>${meter(s.rich,['가벼움','보통','진함'])}<span>단맛</span>${meter(s.sweet,['덜 단 편','보통','단 편'])}</div></div>
+  <a class="btn go" href="${s.map}" target="_blank" rel="noopener"><span>구글 지도로 길 찾기</span>${b.branch?`<small>${esc(b.branch)}</small>`:''}</a>
+  <div class="two cbtns"><button class="btn ate-btn" aria-pressed="${!!L.ate}">${L.ate?'방문 완료 ✔<br><small>누르면 취소</small>':'방문 완료 체크'}</button>
+  <button class="btn more" aria-expanded="${open}">${open?'접기 ▲':'자세히 보기 ▼'}<br><small>${open?'':'메모 · 후기 · 다른 지점'}</small></button></div>
+  ${open?`<div class="detail">
+    <dl class="facts"><dt>위치</dt><dd>${esc(s.area)}</dd>${s.year?`<dt>문 연 해</dt><dd>${esc(s.year)}</dd>`:''}<dt>종류</dt><dd>${GROUPS[s.g][0]}</dd></dl>
+    ${b.note?`<p>${esc(b.note)}</p>`:''}
+    ${b.others?`<div><h4>다른 지점</h4><p>위의 값·시간·자리·화장실은 ${esc(b.branch)} 기준이에요.</p>${b.others.map(r=>`<div class="obr"><b>${esc(r.name)}</b>${r.note?`<p>${esc(r.note)}</p>`:''}<a class="btn go" href="${r.map}" target="_blank" rel="noopener"><span>이 지점 길 찾기</span></a></div>`).join('')}</div>`:''}
+    ${s.tip||x.access||x.queue?`<div><h4>알아 두세요</h4>${[s.tip,x.access,x.queue].filter(Boolean).map(v=>`<p>${esc(v)}</p>`).join('')}</div>`:''}
+    <div><h4>다녀온 사람들 이야기</h4><ul>${s.n.map(([k,t])=>`<li>${esc(t)} <a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0].split(':')[0])}</a></li>`).join('')}</ul></div>
+    <div class="mine"><label for="memo-${o.list}-${s.id}">내 메모</label><textarea id="memo-${o.list}-${s.id}" data-m="${s.id}" rows="2">${esc(L.memo||'')}</textarea></div>
+  </div>`:''}
+  </article>`}
+function redraw(id){document.querySelectorAll(`.card[data-id="${id}"]`).forEach(el=>{const l=el.dataset.list;el.outerHTML=card(byId[id],{list:l,num:+el.dataset.num,why:WHYS.get(l+':'+id)||''})})}
+
+// ---------- 여행 기록 · 게임 보상 ----------
+const tileBg=pal=>`url(&quot;data:image/svg+xml,${encodeURIComponent(spr(TILE,3,pal))}&quot;)`;
+const AGAIN=[['yes','꼭 다시 가고 싶어요!'],['ok','한 번 먹어 본 것으로 만족해요.'],['no','제 취향은 아니에요.']];
+const myTarts=(r,px)=>[1,2,3,4,5].map(k=>spr('tart',px||2,k<=r?PAL:GREY)).join('');
+function rateBox(s){const L=log[s.id]||{},r=L.rate||0;
+  return `<div class="myrate"><span class="lab">나의 만족도 <small>(남기고 싶을 때만)</small></span>
+    <div class="rstars" role="group" aria-label="${esc(s.ko)} 나의 만족도">${[1,2,3,4,5].map(k=>`<button class="rs" data-rate="${s.id}" data-v="${k}" aria-pressed="${r===k}" aria-label="나의 만족도 ${k}점${r===k?', 다시 누르면 지워요':''}">${spr('tart',2,k<=r?PAL:GREY)}</button>`).join('')}</div>
+    <div class="again" role="group" aria-label="다시 가고 싶나요">${AGAIN.map(([k,v])=>`<button class="btn" data-again="${s.id}" data-v="${k}" aria-pressed="${L.again===k}">${v}</button>`).join('')}</div></div>`}
+function renderRecord(){const vis=S.filter(ate),cnt=c=>vis.filter(s=>s.c===c).length;
+  $('#recSum').textContent=`모두 ${S.length}곳 중 ${vis.length}곳 방문 완료 (리스본 ${cnt('L')}곳 · 포르투 ${cnt('P')}곳)`;
+  $('#walls').innerHTML=['L','P'].map(c=>{const here=S.filter(s=>s.c===c),n=here.filter(ate).length,bg=tileBg(TILEPAL[c]);
+    return `<p class="wallname">${cityName(c)}: ${here.length}곳 중 ${n}곳</p><div class="wall" role="img" aria-label="${cityName(c)} 타일 벽. ${here.length}곳 중 ${n}곳에 에그타르트가 놓였습니다">${here.map(s=>`<span class="wt${ate(s)?'':' off'}" style="background-image:${bg}">${ate(s)?spr('tart',2):''}</span>`).join('')}</div>`
+      +(n===here.length?`<p class="done">${spr('pal',3)}${cityName(c)} 완주! 모든 가게를 다 돌았어요.</p>`:'')}).join('');
+  const rated=vis.filter(s=>log[s.id].rate).sort((a,b)=>log[b.id].rate-log[a.id].rate||(log[b.id].again==='yes')-(log[a.id].again==='yes')||(log[a.id].at||'').localeCompare(log[b.id].at||'')).slice(0,3);
+  $('#myTop').innerHTML=rated.length?`<div class="box"><h3>나만의 에그타르트 TOP ${rated.length}</h3><p>내가 남긴 만족도 순서예요. 앱의 여행객 추천도와는 따로예요.</p>${rated.map((s,k)=>{const L=log[s.id];return `<div class="toprow"><span class="rk">${k+1}</span><b>${esc(s.ko)}</b><span class="tarts" style="min-height:0;padding:0" role="img" aria-label="나의 만족도 ${L.rate}점">${myTarts(L.rate)}</span>${L.again==='yes'?'<span class="tg">꼭 다시 가고 싶어요!</span>':''}</div>`}).join('')}</div>`:'';
+  const row=s=>{const L=log[s.id]||{},b=BR[s.id];return `<div class="recrow"><b>${esc(s.ko)}</b><span>${cityName(s.c)} · ${esc(b?b.branch:s.area)}${L.ate&&L.at?` · ${dateKo(L.at)} 방문`:''}</span>
+    ${L.ate?rateBox(s):''}<label for="rm-${s.id}">내 메모 · 오늘의 추억</label><textarea id="rm-${s.id}" data-m="${s.id}" rows="2">${esc(L.memo||'')}</textarea>${L.ate?`<button class="btn" data-unate="${s.id}">방문 취소</button>`:''}</div>`};
+  const sorted=vis.slice().sort((a,b)=>(log[b.id].at||'').localeCompare(log[a.id].at||'')),memoOnly=S.filter(s=>!ate(s)&&log[s.id]&&log[s.id].memo);
+  $('#recList').innerHTML=`<div class="box"><h3>방문 완료한 가게 ${vis.length}곳</h3>${vis.length?'<p>만족도와 메모는 남기고 싶을 때만 적어도 돼요.</p>'+sorted.map(row).join(''):'<p>아직 없어요. 가게 카드의 <b>방문 완료 체크</b>를 누르면 여기에 모이고, 위의 타일 벽에 에그타르트가 놓여요.</p>'}</div>`
+    +(memoOnly.length?`<div class="box"><h3>메모만 남긴 가게</h3>${memoOnly.map(row).join('')}</div>`:'')}
+function renderReward(){const n=total();$('#funBest').innerHTML=bestLine();
+  $('#goldTiles').innerHTML=`<p class="wallname">황금 타일</p><div class="gts">${ROYAL.filter(r=>r[0]>0).slice().reverse().map(r=>{const ok=n>=r[0];return `<span class="gt"><span class="wt${ok?'':' off'}" style="background-image:${tileBg({a:'#9a6a00',b:'#fff3c4',c:'#f2b705',d:'#fde68a'})}">${ok?crownImg(r,2):''}</span><small>${r[1].replace('나타 ','')}<br>${r[0]}개</small></span>`}).join('')}</div><p>게임에서 나타를 100개 모을 때마다 한 장씩 생겨요.</p>`}
+
+// ---------- 그리기 ----------
+function render(fresh){
+  document.body.dataset.city=st.city;
+  const tileURL=`url("data:image/svg+xml,${encodeURIComponent(spr(TILE,3,TILEPAL[st.city]))}")`;$('#band').style.backgroundImage=tileURL;document.querySelectorAll('.fband').forEach(e=>e.style.backgroundImage=tileURL);
+  $('#logo').innerHTML=spr('tart',3);
+  document.querySelectorAll('[data-spr]').forEach(e=>e.innerHTML=spr(e.dataset.spr,+(e.dataset.px||(e.closest('.legbtn')?3:2)),INKONLY.includes(e.dataset.spr)?INK:PAL));
+  document.querySelectorAll('[data-pal]').forEach(e=>e.innerHTML=spr('pal',+e.dataset.pal));
+  document.querySelectorAll('button[data-city]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.city===st.city));
+  document.querySelectorAll('#qTaste .btn').forEach(b=>b.setAttribute('aria-pressed',st.tastes.includes(b.dataset.t)));
+  document.querySelectorAll('#qNeed .btn').forEach(b=>b.setAttribute('aria-pressed',st.needs.includes(b.dataset.n)));
+  const name=cityName(st.city),R=picks();
+  $('#chosen').innerHTML=R.cs.length?`<p><b>고른 조건:</b> ${R.cs.map(c=>COND[c].lab).join(', ')}</p><p>아래 지도와 추천 가게가 바로 바뀌어요.</p><button class="btn" data-clear>조건 없이 추천 (고른 것 모두 지우기)</button>`
+    :`<p><b>고른 조건 없음.</b> 여행객 추천도가 높은 순서로 권해요.</p>`;
+  $('#pickTitle').innerHTML=`4. ${name}에서 권하는 가게${R.list.length?' '+R.list.length+'곳':''}<span class="bell${fresh?' ring':''}">${spr('bell',3)}</span>`;
+  let warn='';
+  if(!R.here)warn=`<div class="warn"><p>${name}의 가게를 모두 방문했어요! 아래에서 방문 기록을 볼 수 있어요.</p></div>`;
+  else if(R.cs.length&&!R.list.length)warn=`<div class="warn"><p><b>선택한 조건에 맞는 가게가 없어요.</b> 조건을 줄이거나 조건 없이 추천을 눌러 보세요.</p><button class="btn" data-clear style="margin-top:10px;width:100%">조건 없이 추천</button></div>`;
+  else if(R.cs.length&&R.full<3)warn=`<div class="warn"><p><b>선택한 조건에 모두 맞는 가게가 부족해요.</b> 모두 맞는 곳 ${R.full}곳${R.part?`, 일부만 맞는 곳 ${R.part}곳`:''}을 보여 드려요.</p><button class="btn" data-clear style="margin-top:10px;width:100%">조건 없이 추천</button></div>`;
+  $('#pickWarn').innerHTML=warn;
+  WHYS.clear();let h='',partShown=false;
+  R.list.forEach((x,i)=>{if(x.kind==='part'&&!partShown){partShown=true;h+=`<h3 class="parth">일부 조건만 맞는 가게</h3>`}const w=whyHTML(x);WHYS.set('p:'+x.s.id,w);h+=card(x.s,{list:'p',num:i+1,why:w})});
+  $('#picks').classList.toggle('fresh',!!fresh);$('#picks').innerHTML=h;
+  $('#pickMap').innerHTML=mapSVG(st.city,R.list.map(x=>x.s),{hi:true,key:'pm',num:Object.fromEntries(R.list.map((x,i)=>[x.s.id,i+1]))});
+  mapHint('#pickMapWrap',R.list.length?'지도의 숫자는 아래 추천 가게 번호예요. 에그타르트 그림을 누르면 가게 이름이 나와요. 회색 네모는 추천에 들지 않은 다른 가게예요. 숫자 여러 개가 붙은 파란 칸은 가까이 모인 가게예요.':'지금 추천할 가게가 없어요. 회색 네모는 이 도시의 다른 가게예요.');
+  const here=S.filter(s=>s.c===st.city),num={};let k=0;
+  const groups=Object.keys(GROUPS).filter(g=>here.some(s=>s.g===g)).map(g=>[g,here.filter(s=>s.g===g).sort((a,b)=>ate(a)-ate(b)||rankSort(a,b))]);
+  groups.forEach(([,l])=>l.forEach(s=>num[s.id]=++k));
+  $('#shopMap').innerHTML=mapSVG(st.city,here,{view:st.city==='L'?st.zoom:'all',key:'sm',num});
+  mapHint('#shopMapWrap','지도의 숫자는 아래 가게 카드의 번호와 같아요. 에그타르트 그림을 누르면 가게 이름이 나와요. 파란 칸(예: 2·10, 5곳)은 가까이 모인 가게라 누르면 목록이 나와요. 흰 체크는 방문 완료한 가게예요.'+(st.city==='L'&&st.zoom==='center'?' 벨렝, 캄푸 드 오리크처럼 시내 밖 가게는 전체 보기에서 보여요.':''));
+  $('#zoomBtns').style.display=st.city==='L'?'':'none';document.querySelectorAll('[data-zoom]').forEach(z=>z.setAttribute('aria-pressed',z.dataset.zoom===st.zoom));
+  $('#shops').innerHTML=groups.map(([g,l])=>`<div class="group" id="grp-${g}"><h2><span class="gic">${GICON[g]}</span>${GROUPS[g][0]}</h2><p>${GROUPS[g][1]}</p></div><div class="list">${l.map(s=>card(s,{list:'s',num:num[s.id]})).join('')}</div>`).join('');
+  $('#shopLine').textContent=`${name} 가게 ${here.length}곳 중 ${here.filter(ate).length}곳 방문 완료. 방문한 가게는 묶음마다 아래쪽에 있어요.`;
+  const d=here.filter(ate).sort((a,b)=>(log[b.id].at||'').localeCompare(log[a.id].at||''));
+  $('#doneBox').innerHTML=d.length?`<div class="box donebox"><h3>${name}에서 방문 완료한 가게 ${d.length}곳</h3><p>이 가게들은 추천에서 빠져 있어요. 잘못 눌렀다면 <b>방문 취소</b>를 누르세요.</p>${d.map(s=>`<div class="drow"><span><b>${esc(s.ko)}</b>${log[s.id].at?` · ${dateKo(log[s.id].at)}`:''}</span><button class="btn" data-unate="${s.id}">방문 취소</button></div>`).join('')}<a class="btn back" href="#record">여행 기록에서 모두 보기</a></div>`:'';
+  renderRecord();renderReward()}
+
+// ---------- 화면 이동 ----------
+function route(){const h=(location.hash||'#pick').slice(1);
+  if(h==='dictionary'){location.replace('#fun-story');return}if(h==='fun-wall'){location.replace('#record');return}
+  const m={pick:'v-pick',shops:'v-shops',order:'v-order',record:'v-record',fun:'v-fun'},base=h.startsWith('fun')?'fun':h.startsWith('record')?'record':h,id=m[base]||'v-pick',sub=h.startsWith('fun-')?h.slice(4):'';
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);hideToast();
+  document.querySelectorAll('nav a').forEach(a=>{if(m[a.hash.slice(1)]===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  stopGames();const pg=sub&&document.getElementById('f-'+sub);$('#funMenu').hidden=!!pg;document.querySelectorAll('.fpage').forEach(x=>x.hidden=x!==pg);
+  $('#cityBlock').style.display=(id==='v-pick'||id==='v-shops'||sub==='luck')?'':'none';
+  $('#intro').hidden=!!prefs.introSeen||id!=='v-pick';scrollTo(0,0);
+  $('#importBox').open=h==='record-import';if(h==='record-import')setTimeout(()=>$('#importBox').scrollIntoView({block:'start'}),60)}
+
+// ---------- 알림 (실행 취소) ----------
+let toastT,toastUndo=null;
+function toast(m,undo){$('#toastMsg').textContent=m;toastUndo=undo||null;$('#toastUndo').hidden=!undo;$('#toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(hideToast,undo?10000:5000);
+  if(undo)$('#toastUndo').focus({preventScroll:true})}
+function hideToast(){clearTimeout(toastT);$('#toast').hidden=true;toastUndo=null}
+function setAte(id,val){const s=byId[id],prev=log[id]?Object.assign({},log[id]):null;log[id]=log[id]||{};log[id].ate=val;if(val)log[id].at=new Date().toISOString().slice(0,10);save();render();
+  toast(val?`"${s.ko}" 방문 완료로 체크했어요. 가게 추천에서는 빠지고 여행 기록에 담겼어요.`:`"${s.ko}" 방문 완료를 취소했어요.`,
+    ()=>{if(prev)log[id]=prev;else delete log[id];save();render();toast('되돌렸어요.')})}
+
+// ---------- 그림 설명 ----------
+const LEG=[['chair','앉는 자리가 있는 가게'],['stand','자리가 없어 서서 먹는 가게'],['wc','화장실']];
+$('#legRows').innerHTML=`<div class="tscale"><h3>여행객 추천도 (타르트 그림 1~5개)</h3><p>다녀온 사람들이 쓴 블로그 글과 구글 지도 후기를 읽고, 그 가게를 얼마나 많이 권하는지 정리한 <b>자체 추천도</b>예요. 공식 평점이나 맛 점수가 아니에요. 여행 기록에서 내가 남기는 <b>나의 만족도</b>와도 달라요.</p>${[5,4,3,2].map(n=>`<div class="trow"><span>${tartRow(n)}</span><span>${n}개: ${TMEAN[n]}</span></div>`).join('')}</div><h3 class="legh">다른 그림</h3>`+LEG.map(([i,t])=>`<div class="legrow"><span>${spr(i,3,INK)}</span><span>${t}</span></div>`).join('')
+  +`<div class="legrow"><span><i style="display:block;width:20px;height:20px;border:2px solid var(--ink);background:var(--main)"></i></span><span><b>어떤 맛인가요?</b>의 칸이에요. 칸이 많이 찰수록 더 바삭하고, 크림이 더 진하고, 더 달아요. 후기를 읽고 매긴 값이에요. 가게 추천의 '바삭한 식감'은 바삭함 두 칸(바삭) 이상인 가게예요.</span></div><div class="legrow"><span>값</span><span>값과 여는 시간 옆 괄호는 확인한 시점이에요. 바뀔 수 있으니 가기 전에 구글 지도에서 한 번 더 확인하세요.</span></div><div class="legrow"><span><i style="display:block;width:26px;height:20px;border:3px dashed var(--ink)"></i></span><span>점선 테두리는 <b>정보 미확인</b>이에요. 없다는 뜻이 아니라 아직 확인하지 못했다는 뜻이에요. 가게에서 물어보세요.</span></div>`;
+// 지금 보는 화면의 쓰는 법 (쓰는 법 팝업 맨 위)
+const HERE={
+ pick:['가게 추천',['위에서 여행 중인 도시를 골라요.','좋아하는 맛을 골라요. 여러 개 골라도 되고, 안 골라도 돼요. 앉을 자리나 화장실이 꼭 필요하면 그것도 골라요.','아래 추천 가게에서 <b>구글 지도로 길 찾기</b>를 눌러요. 먹고 나면 <b>방문 완료 체크</b>를 눌러요.']],
+ shops:['전체 가게',['이 도시의 가게가 종류별로 묶여 있어요.','지도의 숫자와 가게 카드의 번호가 같아요. 지도에서 에그타르트 그림을 누르면 가게 이름과 <b>카드 보기</b> 버튼이 나와요.','리스본은 <b>시내 크게</b>를 누르면 지도가 커져요.']],
+ order:['현지 주문',['에그타르트 개수, 먹는 곳을 고르고, 마실 것은 <b>+</b>로 잔 수를 정하면 포르투갈어 문장이 만들어져요.','<b>점원에게 크게 보여 주기</b>를 눌러 그 화면을 점원에게 보여 주세요.','자주 쓰는 주문은 저장해 두면 다음에 바로 보여 줄 수 있어요. 아래 자주 쓰는 한마디도 누르면 크게 나와요.']],
+ record:['여행 기록',['방문 완료한 가게와 메모가 여기에 모여요. 방문한 가게에는 나의 만족도와 다시 가고 싶은지도 남길 수 있어요(안 남겨도 돼요).','잘못 체크했다면 <b>방문 취소</b>를 눌러요.','휴대폰을 바꿀 때는 <b>기록 복사하기</b>로 보내 두고, 새 기기에서 <b>기록 가져오기</b>에 붙여 넣어요.']],
+ fun:['즐길거리',['타일을 누르면 에그타르트 이야기와 게임이 열려요.','게임에서 모은 나타는 칭호와 황금 타일이 돼요. 실제 방문 기록과는 따로 모여요.']],
+ 'fun-story':['에그타르트 이야기',['에그타르트가 어디서 왔는지, 어떻게 먹으면 맛있는지 만화로 볼 수 있어요.','<b>가게는 다섯 종류</b>에서 카드를 누르면 그 가게들이 나와요.']],
+ 'fun-luck':['나타 운세 뽑기',['칸 하나를 누르면 오늘의 운세와 가 볼 가게가 나와요.','가게는 위에서 고른 도시의 가게 중, 아직 방문하지 않은 곳에서 골라요.']],
+ 'fun-oven':['오븐에서 나타 꺼내기',['<b>시작하기</b>를 누르고, 오븐 위로 나타가 나오면 그 오븐을 눌러요.','30초 동안 해요. 놓쳐도 괜찮아요.']],
+ 'fun-catch':['떨어지는 나타 받기',['<b>시작하기</b>를 누르고, 그림 위를 손가락으로 밀거나 아래 버튼을 누르고 있으면 쟁반이 움직여요.','30초 동안 떨어지는 나타를 받아요.']]};
+function legend(kind,id){const s=id&&byId[id],x=(s&&s.x)||{};let t='',u='';
+  if(s&&kind==='seat'){t=`${s.ko}: ${SEATNOTE[s.id]||'앉는 자리가 있는지 아직 확인하지 못했습니다.'}`;u=x.seatUrl}
+  if(s&&kind==='tart')t=`${s.ko}: 여행객 추천도 ${TARTS[s.id]}/5. ${TMEAN[TARTS[s.id]]}.`;
+  if(s&&kind==='wc'){t=`${s.ko}: ${WC[s.id]?WC[s.id]+' ':''}${s.wc==='y'?'':'화장실 정보가 확인되지 않았어요. 없다는 뜻은 아니니 가게에서 물어보세요. 아래 메뉴 현지 주문에 화장실을 묻는 말이 있어요.'}`;u=s.wc==='y'?x.wcUrl:''}
+  $('#legNow').innerHTML=esc(t)+(u?`<a href="${esc(u)}" target="_blank" rel="noopener">확인한 글 보기</a>`:'');
+  const help=kind==='help';$('#legTitle').textContent=help?'쓰는 법':'그림과 표시의 뜻';$('#howto').hidden=!help;$('#howtoH').hidden=!help;$('#legSub').hidden=!help;
+  const hk=(location.hash||'#pick').slice(1),hv=HERE[hk]||HERE.pick;
+  $('#legHere').hidden=!help;if(help)$('#legHere').innerHTML=`<h3>지금 보는 화면: ${hv[0]}</h3><ul>${hv[1].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  $('#legend').hidden=false;$('#legend .box').scrollTop=0;$('.legClose2').focus()}
+
+// ---------- 현지 주문 ----------
+$('#phrases').innerHTML=PH.map(([g,list])=>`<h3 class="step" style="font-size:1.05rem">${g}</h3><div class="phg">${list.map(p=>`<button class="btn ph" data-i="${FLAT.indexOf(p)}"><b>${esc(p[0])}</b><span lang="pt">${esc(p[1])}</span></button>`).join('')}</div>`).join('');
+// 유럽 포르투갈어. 수 1~12(남성형), 음료는 모두 남성 명사
+const NUM=['','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze'];
+const DR={cafe:['에스프레소 커피','café','cafés'],galao:['우유 많은 커피(갈랑)','galão','galões'],descaf:['카페인 없는 커피','descafeinado','descafeinados'],cha:['차','chá','chás']};
+const ob={n:1,where:'',drinks:{},canela:false};
+// 예전 저장 형식({drink,dn})도 읽음
+function normOrder(o){o=o||{};const dr={};
+  if(o.drinks&&typeof o.drinks==='object')for(const k of Object.keys(DR)){const v=Math.round(+o.drinks[k]||0);if(v>0)dr[k]=Math.min(6,v)}
+  if(o.drink&&DR[o.drink]&&!dr[o.drink])dr[o.drink]=Math.min(6,Math.max(1,Math.round(+o.dn||1)));
+  return {n:Math.min(12,Math.max(1,Math.round(+o.n||1))),where:o.where==='here'||o.where==='go'?o.where:'',drinks:dr,canela:!!o.canela}}
+const listPt=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+function obText(o){o=normOrder(o);const ds=Object.keys(DR).filter(k=>o.drinks[k]);
+  const items=[(o.n===1?'um pastel de nata':`${NUM[o.n]} pastéis de nata`)+(o.canela?' com canela':'')].concat(ds.map(k=>o.drinks[k]===1?'um '+DR[k][1]:`${NUM[o.drinks[k]]} ${DR[k][2]}`));
+  const pt='Queria '+listPt(items)+(o.where==='here'?', para comer aqui':o.where==='go'?', para levar':'')+', por favor.';
+  const ko=[`에그타르트 ${o.n}개${o.canela?'(계피 가루 뿌려서)':''}`].concat(ds.map(k=>`${DR[k][0]} ${o.drinks[k]}잔`)).join(', ')+' 주세요.'+(o.where==='here'?' 여기서 먹을게요.':o.where==='go'?' 포장해 갈게요.':'');
+  return [pt,ko]}
+function obRender(){$('#obN').textContent=ob.n+'개';
+  document.querySelector('[data-ob="n-"]').disabled=ob.n<=1;document.querySelector('[data-ob="n+"]').disabled=ob.n>=12;
+  document.querySelectorAll('[data-ob="here"],[data-ob="go"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ob===ob.where));
+  for(const k of Object.keys(DR)){const v=ob.drinks[k]||0;$('#obd-'+k).textContent=v+'잔';$('#obr-'+k).classList.toggle('on',v>0);
+    document.querySelector(`[data-ob="dm:${k}"]`).disabled=v<=0;document.querySelector(`[data-ob="dp:${k}"]`).disabled=v>=6}
+  $('[data-ob="canela"]').setAttribute('aria-pressed',ob.canela);
+  const [pt,ko]=obText(ob);$('#obPt').textContent=pt;$('#obKo').textContent=ko;
+  const sv=prefs.orders||[];$('#obSaved').innerHTML=sv.length?`<h3>저장한 주문</h3><p>누르면 바로 크게 보여 줘요.</p>${sv.map((o,i)=>{const [p,k]=obText(o);return `<div class="srow"><button class="btn" data-obs="${i}"><b>${esc(k)}</b><br><span lang="pt">${esc(p)}</span></button><button class="btn" data-obdel="${i}" aria-label="이 주문 지우기">지우기</button></div>`}).join('')}`:''}
+function obAct(k){if(k==='n-')ob.n=Math.max(1,ob.n-1);else if(k==='n+')ob.n=Math.min(12,ob.n+1);
+  else if(k==='here'||k==='go')ob.where=ob.where===k?'':k;else if(k==='canela')ob.canela=!ob.canela;
+  else if(k.startsWith('dp:')||k.startsWith('dm:')){const d=k.slice(3);if(DR[d]){const v=(ob.drinks[d]||0)+(k[1]==='p'?1:-1);if(v<=0)delete ob.drinks[d];else ob.drinks[d]=Math.min(6,v)}}obRender()}
+$('#obDrinks').innerHTML=Object.entries(DR).map(([k,d])=>`<div class="drow2" id="obr-${k}"><span>${d[0]}</span><div class="cnt"><button class="btn" data-ob="dm:${k}" aria-label="${d[0]} 한 잔 빼기">−</button><b id="obd-${k}" aria-live="polite">0잔</b><button class="btn" data-ob="dp:${k}" aria-label="${d[0]} 한 잔 더하기">+</button></div></div>`).join('');
+function showBig(pt,ko){$('#showPt').textContent=pt;$('#showKo').textContent=ko;$('#show').hidden=false;$('#show .showClose').focus()}
+const ordKey=o=>{const n=normOrder(o);return JSON.stringify([n.n,n.where,n.canela,Object.keys(DR).map(k=>n.drinks[k]||0)])};
+const sameOrder=(a,b)=>ordKey(a)===ordKey(b);
+
+// ---------- 기록 보내 두기 · 가져오기 ----------
+// 사람이 읽는 줄 + 맨 끝 '기록 코드'(NATA1.…). 코드 안: {v:1,l:{id:[방문 1/0, 날짜, 메모, 나의 만족도 0~5, 다시 갈래요]},t:게임 누적,b:최고 기록,o:저장한 주문}
+// 예전 코드(앞의 세 칸만 있음)도 그대로 읽음
+const b64e=str=>btoa(String.fromCharCode(...new TextEncoder().encode(str))),b64d=b=>new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)));
+function buildExport(){const rows=S.filter(s=>log[s.id]&&(log[s.id].ate||log[s.id].memo));if(!rows.length)return '';
+  const l={};rows.forEach(s=>{const L=log[s.id];l[s.id]=[L.ate?1:0,L.at||'',L.memo||'',L.rate||0,L.again||'']});
+  const code=b64e(JSON.stringify({v:1,l,t:prefs.total||0,b:prefs.best||{},o:prefs.orders||[]}));
+  const lines=rows.map(s=>{const L=log[s.id];return `${cityName(s.c)} ${s.ko}${L.ate?` (방문 완료${L.at?' '+dateKo(L.at):''}${L.rate?` · 나의 만족도 ${L.rate}/5`:''}${L.again?' · '+AGAIN.find(a=>a[0]===L.again)[1]:''})`:''}${L.memo?': '+L.memo.replace(/\s*\n\s*/g,' / '):''}`});
+  return `내 에그타르트 여행 기록 (방문 ${rows.filter(s=>log[s.id].ate).length}곳)\n${lines.join('\n')}\n\n새 기기에서 에그타르트 길잡이 → 여행 기록 → 기록 가져오기 칸에 이 글을 통째로 붙여 넣으면 그대로 옮겨져요.\n기록 코드: NATA1.${code}`}
+const guessDate=(m,d)=>{const now=new Date();let y=now.getFullYear();if(m>now.getMonth()+1||(m===now.getMonth()+1&&d>now.getDate()))y--;return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`};
+function parseImport(text){const m=/NATA1\.([A-Za-z0-9+/=\s]+)/.exec(text||'');
+  if(m){try{const d=JSON.parse(b64d(m[1].replace(/\s+/g,'')));if(d&&d.v===1&&d.l&&typeof d.l==='object'){const out={};
+    for(const [id,x] of Object.entries(d.l))if(byId[id]&&Array.isArray(x))out[id]={ate:!!x[0],at:/^\d{4}-\d{2}-\d{2}$/.test(x[1])?x[1]:'',memo:typeof x[2]==='string'?x[2]:'',rate:[1,2,3,4,5].includes(x[3])?x[3]:0,again:AGAIN.some(a=>a[0]===x[4])?x[4]:''};
+    return {log:out,total:+d.t||0,best:d.b&&typeof d.b==='object'?d.b:{},orders:Array.isArray(d.o)?d.o:[]}}}catch(e){}}
+  // 코드가 없거나 깨졌으면 사람이 읽는 줄로 (이전 버전에서 복사한 글 포함)
+  const out={};(text||'').split(/\r?\n/).forEach(ln=>{const r=/^\s*(리스본|포르투)\s+(.+)$/.exec(ln);if(!r)return;const c=r[1]==='리스본'?'L':'P';let rest=r[2];
+    const s=S.filter(x=>x.c===c&&rest.startsWith(x.ko)).sort((a,b)=>b.ko.length-a.ko.length)[0];if(!s)return;rest=rest.slice(s.ko.length);const x={};
+    const am=/^\s*\((먹음|방문 완료)([^)]*)\)/.exec(rest);if(am){x.ate=true;const dm=/(\d{1,2})월\s*(\d{1,2})일/.exec(am[2]);x.at=dm?guessDate(+dm[1],+dm[2]):'';rest=rest.slice(am[0].length)}
+    const mm=/^\s*:\s?(.+)$/.exec(rest);if(mm&&mm[1].trim())x.memo=mm[1].trim();if(x.ate||x.memo)out[s.id]=x});
+  return Object.keys(out).length?{log:out,total:0,best:{},orders:[]}:null}
+function mergeImport(d){let nv=0,nm=0,nr=0;
+  for(const [id,x] of Object.entries(d.log)){const cur=Object.assign({},log[id]||{});
+    if(x.ate&&!cur.ate){cur.ate=true;if(x.at)cur.at=x.at;nv++}else if(x.ate&&x.at&&(!cur.at||x.at<cur.at))cur.at=x.at;
+    const im=(x.memo||'').trim(),m=(cur.memo||'').trim();if(im&&!m.includes(im)){cur.memo=m?m+'\n'+im:im;nm++}
+    if(x.rate&&!cur.rate){cur.rate=x.rate;nr++}if(x.again&&!cur.again)cur.again=x.again;
+    if(Object.keys(cur).length)log[id]=cur}
+  if(d.total>(prefs.total||0))prefs.total=d.total;
+  for(const [k,v] of Object.entries(d.best||{}))if(typeof v==='number'){prefs.best=prefs.best||{};if(v>(prefs.best[k]||0))prefs.best[k]=v}
+  (d.orders||[]).forEach(o=>{if(!o||typeof o!=='object')return;const c=normOrder(o);prefs.orders=prefs.orders||[];if(!prefs.orders.some(p=>sameOrder(p,c))&&prefs.orders.length<3)prefs.orders.push(c)});
+  return {nv,nm,nr}}
+const GICON={A:spr('shop',3),B:spr('oven',3),C:spr('medal',4,Object.assign({},PAL,{M:'#f2b705',m:'#fde68a'})),D:spr('tart',3),E:spr('egg',5)};
+$('#groupDl').innerHTML=Object.entries(GROUPS).map(([k,g])=>`<button class="gcard" data-grp="${k}"><span class="ic">${GICON[k]}</span><span><b>${g[0]}</b>${g[1]}<span class="go2">전체 가게에서 보기 →</span></span></button>`).join('');
+$('#srcs').innerHTML=Object.values(SRC).map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
+const bigSet=()=>{document.documentElement.classList.toggle('big',!!prefs.big);$('#bigBtn').setAttribute('aria-pressed',!!prefs.big);$('#bigBtn').textContent=prefs.big?'글자 보통':'글자 크게'};
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target.id==='legend')$('#legend').hidden=true;return}
+  if(b.classList.contains('ov')){ovenHit(b);return}
+  if(b.classList.contains('lk')){luckPick(b);return}
+  if(b.id==='ovenStart'){ovenStart();return}
+  if(b.id==='catchStart'){catchStart();return}
+  if(b.id==='luckReset'){luckBoard();return}
+  if(b.dataset.hold)return;
+  if(b.id==='toastUndo'){const f=toastUndo;hideToast();if(f)f();return}
+  if(b.id==='introClose'){prefs.introSeen=1;save();$('#intro').hidden=true;return}
+  if(b.dataset.zoom){st.zoom=b.dataset.zoom;render();return}
+  if(b.dataset.goto){const el=document.querySelector(`.card[data-id="${b.dataset.goto}"][data-list="${b.dataset.in}"]`);if(el)el.scrollIntoView({behavior:smooth(),block:'start'});return}
+  if(b.dataset.grp){const g=b.dataset.grp;if(!S.some(s=>s.c===st.city&&s.g===g)){st.city=st.city==='L'?'P':'L';prefs.city=st.city;save();render()}
+    location.hash='#shops';setTimeout(()=>{const el=document.getElementById('grp-'+g);if(el)el.scrollIntoView({block:'start'})},150);return}
+  if(b.hasAttribute('data-clear')){st.tastes=[];st.needs=[];savePick();render(true);return}
+  if(b.dataset.unate){setAte(b.dataset.unate,false);return}
+  if(b.dataset.rate){const id=b.dataset.rate,v=+b.dataset.v;log[id]=log[id]||{};if(log[id].rate===v)delete log[id].rate;else log[id].rate=v;save();renderRecord();
+    const nb=document.querySelector(`[data-rate="${id}"][data-v="${v}"]`);if(nb)nb.focus({preventScroll:true});return}
+  if(b.dataset.again){const id=b.dataset.again,v=b.dataset.v;log[id]=log[id]||{};if(log[id].again===v)delete log[id].again;else log[id].again=v;save();renderRecord();
+    const nb=document.querySelector(`[data-again="${id}"][data-v="${v}"]`);if(nb)nb.focus({preventScroll:true});return}
+  if(b.dataset.ob){obAct(b.dataset.ob);return}
+  if(b.dataset.obs){const o=(prefs.orders||[])[+b.dataset.obs];if(o){const [p,k]=obText(o);showBig(p,k)}return}
+  if(b.dataset.obdel){(prefs.orders||[]).splice(+b.dataset.obdel,1);save();obRender();return}
+  if(b.id==='obShow'){const [p,k]=obText(ob);showBig(p,k);return}
+  if(b.id==='obSave'){prefs.orders=prefs.orders||[];if(prefs.orders.some(o=>sameOrder(o,ob))){toast('이미 저장한 주문이에요.');return}
+    prefs.orders.unshift(normOrder(ob));prefs.orders=prefs.orders.slice(0,3);save();obRender();toast('자주 쓰는 주문으로 저장했어요. 세 개까지 저장돼요.');return}
+  const cardEl=b.closest('.card'),id=cardEl&&cardEl.dataset.id;
+  if(b.dataset.leg)return legend(b.dataset.leg,id);
+  if(b.classList.contains('legClose')||b.classList.contains('legClose2')){$('#legend').hidden=true;return}
+  if(b.classList.contains('more')){openIds.has(id)?openIds.delete(id):openIds.add(id);redraw(id);return}
+  if(b.classList.contains('ate-btn')){const inPick=cardEl.dataset.list==='p',v=!ate(byId[id]);setAte(id,v);if(inPick&&v)$('#pickTitle').scrollIntoView({block:'start'});return}
+  if(b.id==='bigBtn'){prefs.big=!prefs.big;bigSet();save();return}
+  if(b.classList.contains('ph')){const p=FLAT[b.dataset.i];showBig(p[1],p[0]);return}
+  if(b.classList.contains('showClose')){$('#show').hidden=true;return}
+  if(b.id==='copyLog'){const txt=buildExport(),msg=$('#copyMsg');if(!txt){msg.innerHTML='<p>아직 보낼 기록이 없어요. 가게 카드의 <b>방문 완료 체크</b>를 누르거나 메모를 남기면 생겨요.</p>';return}
+    const manual=()=>{msg.innerHTML=`<p>이 화면에서는 자동 복사가 안 돼요. 아래 글을 길게 눌러 <b>전체 선택</b> 후 <b>복사</b>를 고르세요.</p><textarea readonly aria-label="복사할 기록">${esc(txt)}</textarea>`;const ta=msg.querySelector('textarea');ta.focus();ta.select()};
+    try{(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{msg.innerHTML='<p>복사했어요. 카카오톡 <b>나와의 채팅</b>에 붙여 넣어 보내 두세요.</p>'},manual)}catch(_){manual()}return}
+  if(b.id==='importBtn'){const ta=$('#importTxt'),msg=$('#importMsg');if(!ta.value.trim()){msg.textContent='먼저 위 칸에 복사해 둔 기록을 붙여 넣어 주세요.';ta.focus();return}
+    const d=parseImport(ta.value);if(!d){msg.textContent='기록을 찾지 못했어요. 예전 기기에서 기록 복사하기로 복사한 글을 통째로 붙여 넣어 주세요.';return}
+    const snap=JSON.stringify({log,prefs}),r=mergeImport(d);save();render();ta.value='';
+    if(!r.nv&&!r.nm&&!r.nr){msg.textContent='이미 모두 들어 있는 기록이에요.';return}
+    const got=`방문 ${r.nv}곳${r.nm?`, 메모 ${r.nm}개`:''}${r.nr?`, 만족도 ${r.nr}개`:''}`;
+    msg.textContent=`가져왔어요. ${got}가 더해졌어요.`;
+    toast(`기록을 가져왔어요. ${got}가 더해졌어요.`,()=>{const o=JSON.parse(snap);log=o.log;prefs=o.prefs;save();render();$('#importMsg').textContent='가져오기를 되돌렸어요.';toast('되돌렸어요.')});return}
+  if(b.dataset.city){st.city=b.dataset.city;prefs.city=st.city;save();render();return}
+  if(b.closest('#qTaste')||b.closest('#qNeed')){const t=b.dataset.t,k=t||b.dataset.n,arr=t?st.tastes:st.needs,i=arr.indexOf(k);if(i<0)arr.push(k);else arr.splice(i,1);savePick();render(true);return}});
+document.addEventListener('input',e=>{if(e.target.matches('textarea[data-m]')){const id=e.target.dataset.m;log[id]=log[id]||{};log[id].memo=e.target.value;save();
+  document.querySelectorAll('[data-m="'+id+'"]').forEach(t=>{if(t!==e.target)t.value=e.target.value})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#show').hidden=true;$('#legend').hidden=true}});
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>e.detail.setRows('#shops',S.map(s=>({도시:cityName(s.c),가게:s.ko,원어:s.pt,지점:(BR[s.id]&&BR[s.id].branch)||s.area,종류:GROUPS[s.g][0],여행객추천도:TARTS[s.id],맛:s.taste,값:s.price,여는시간:s.hours,자리:(SEAT[s.seat]||SEAT['?'])[1],화장실:s.wc==='y'?'있음':s.wc==='n'?'없음':'미확인',지도:s.map,방문완료:ate(s)?'예':'',방문일:(log[s.id]&&log[s.id].at)||'',메모:(log[s.id]&&log[s.id].memo)||''}))));
+
+// ---------- 그림 지도 ----------
+const GEO={belem:[38.6975105,-9.2032276],manL:[38.7108394,-9.1440551],fabL:[38.7157911,-9.1411032],casL:[38.7109263,-9.1404735],aloma:[38.7173268,-9.16658],santo:[38.7114227,-9.1329889],nacional:[38.7131248,-9.1381108],versailles:[38.7355003,-9.1456547],bread:[38.7273876,-9.1484467],natelier:[38.712192,-9.1387697],vegan:[38.7110546,-9.1430434],
+ casP:[41.1428811,-8.614162],manP1:[41.1458333,-8.6129704],manP2:[41.1486437,-8.6069376],fabP:[41.1491437,-8.6061308],nlis:[41.1506214,-8.6053933],nsn:[41.1408015,-8.6107648],bolhao:[41.1485339,-8.6075535],ribeiro:[41.1475591,-8.6149485],douro:[41.147244,-8.608617],vegana:[41.1473629,-8.6007903]};
+// 명소: a = 넓게 볼 때, c = 시내를 크게 볼 때
+const LMK={L:[['제로니무스 수도원',38.6979,-9.2068,'a'],['마르케스 광장',38.7253,-9.1500,'a'],['호시우 광장',38.7139,-9.1394,'c'],['상 조르즈 성',38.7139,-9.1335,'ac'],['코메르시우 광장',38.7076,-9.1365,'c']],
+ P:[['상벤투 역',41.1456,-8.6105,'ac'],['클레리구스 탑',41.1457,-8.6145,'ac'],['볼량 시장',41.1494,-8.6058,'ac'],['대성당',41.1428,-8.6112,'ac']]};
+const SHORE={L:[[38.6905,-9.2300],[38.6916,-9.2160],[38.6936,-9.2057],[38.6960,-9.1950],[38.6990,-9.1850],[38.7020,-9.1750],[38.7035,-9.1650],[38.7050,-9.1550],[38.7058,-9.1440],[38.7072,-9.1365],[38.7095,-9.1300],[38.7140,-9.1225],[38.7200,-9.1100]],
+ P:[[41.1395,-8.6250],[41.1400,-8.6180],[41.1404,-8.6130],[41.1402,-8.6094],[41.1396,-8.6050],[41.1388,-8.6000],[41.1380,-8.5950]],
+ Psouth:[[41.1383,-8.6250],[41.1388,-8.6180],[41.1391,-8.6130],[41.1389,-8.6094],[41.1385,-8.6050],[41.1377,-8.6000],[41.1369,-8.5950]]};
+const lerpLat=(pts,lng)=>{for(let i=1;i<pts.length;i++){const [a1,o1]=pts[i-1],[a2,o2]=pts[i];if(lng>=o1&&lng<=o2)return a1+(a2-a1)*(lng-o1)/(o2-o1)}return pts[lng<pts[0][1]?0:pts.length-1][0]};
+const MW=340,MH=280;
+function sprG(name,px,pal,x,y){const rows=SPR[name],p=pal||PAL;let s='';rows.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(p[ch])s+=`<rect x="${xx}" y="${yy}" width="1.05" height="1.05" fill="${p[ch]}"/>`}));
+  return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${px})" shape-rendering="crispEdges">${s}</g>`}
+SPR.chk=['......k','.....kk','k...kk.','kk.kk..','.kkk...','..k....'];
+function mapSVG(city,shops,o){
+  let b;if(o.view==='center')b=[38.7068,38.7172,-9.1465,-9.1290];
+  else{const g=(shops.length?shops:S.filter(x=>x.c===city)).map(s=>GEO[s.id]);b=[Math.min(...g.map(v=>v[0])),Math.max(...g.map(v=>v[0])),Math.min(...g.map(v=>v[1])),Math.max(...g.map(v=>v[1]))]}
+  let [la1,la2,lo1,lo2]=b;const MIN=0.006;if(la2-la1<MIN){const m=(la1+la2)/2;la1=m-MIN/2;la2=m+MIN/2}
+  const k=Math.cos((la1+la2)/2*Math.PI/180);if((lo2-lo1)*k<MIN){const m=(lo1+lo2)/2;lo1=m-MIN/2/k;lo2=m+MIN/2/k}
+  const pad=36,sc=Math.min((MW-2*pad)/((lo2-lo1)*k),(MH-2*pad-10)/(la2-la1)),cLo=(lo1+lo2)/2,cLa=(la1+la2)/2;
+  const P=([la,lo])=>[MW/2+(lo-cLo)*k*sc,MH/2+6-(la-cLa)*sc],inV=([x,y])=>x>-30&&x<MW+30&&y>-30&&y<MH+30;
+  const id=o.key;let s=`<svg viewBox="0 0 ${MW} ${MH}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${city==='L'?'리스본':'포르투'} 가게 위치 그림 지도"><defs><pattern id="wv-${id}" width="14" height="9" patternUnits="userSpaceOnUse"><rect width="14" height="9" fill="#7fa7e3"/><rect x="2" y="3" width="5" height="2" fill="#2a5caa"/><rect x="9" y="7" width="4" height="2" fill="#2a5caa"/></pattern></defs><rect width="${MW}" height="${MH}" fill="#fffdf5"/>`;
+  // 강
+  const pts=city==='L'?[...SHORE.L,[38.55,-9.11],[38.55,-9.24]]:[...SHORE.P,...SHORE.Psouth.slice().reverse()];
+  s+=`<polygon points="${pts.map(v=>P(v).map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="url(#wv-${id})" stroke="#2a1d12" stroke-width="2"/>`;
+  if(city==='P'){const gaia=[...SHORE.Psouth,[41.12,-8.595],[41.12,-8.625]];s+=`<polygon points="${gaia.map(v=>P(v).map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="#f3ead6" stroke="#2a1d12" stroke-width="2"/>`}
+  const NUMS=o.num||{},pins=shops.map(x=>({x,n:NUMS[x.id]||0,p:P(GEO[x.id])})).filter(q=>inV(q.p));
+  // 가까운 핀은 하나로 묶음 (누르면 가게 목록이 나옴)
+  const CL=pins.map(q=>({m:[q],p:q.p.slice()}));
+  for(;;){let best=null;for(let a=0;a<CL.length;a++)for(let b=a+1;b<CL.length;b++){const dd=Math.hypot(CL[a].p[0]-CL[b].p[0],CL[a].p[1]-CL[b].p[1]);if(dd<34&&(!best||dd<best[0]))best=[dd,a,b]}
+    if(!best)break;const A=CL[best[1]],B=CL[best[2]];A.m=A.m.concat(B.m);A.p=[A.m.reduce((t,q)=>t+q.p[0],0)/A.m.length,A.m.reduce((t,q)=>t+q.p[1],0)/A.m.length];CL.splice(best[2],1)}
+  CL.forEach(c=>{c.m.sort((a,b)=>(a.n||99)-(b.n||99));const k=c.m.length;
+    c.lab=k===1?(c.m[0].n?String(c.m[0].n):''):(k<=3&&c.m.every(q=>q.n)?c.m.map(q=>q.n).join('·'):k+'곳');
+    c.w=c.lab?Math.max(16,[...c.lab].reduce((t,ch)=>t+(/\d/.test(ch)?7.5:ch==='·'?5:12),6)):0;c.bx=Math.min(c.p[0]+5,MW-2-c.w)});
+  const boxes=CL.map(c=>{const [px,py]=c.p;return [px-24,py-36,Math.max(px+12,c.bx+c.w+2),py+3]});
+  const hit=bx=>boxes.some(q=>bx[0]<q[2]&&bx[2]>q[0]&&bx[1]<q[3]&&bx[3]>q[1])||bx[0]<2||bx[2]>MW-2||bx[1]<2||bx[3]>MH-2;
+  const rLo=city==='L'?cLo+(lo2-lo1)*0.22:cLo,rl=city==='L'?lerpLat(SHORE.L,rLo)-0.0028*(la2-la1)/0.04-0.0008:(lerpLat(SHORE.P,rLo)+lerpLat(SHORE.Psouth,rLo))/2,[rx,ry]=P([rl,rLo]);
+  if(ry>14&&ry<MH-4){s+=`<text class="rv" x="${rx.toFixed(1)}" y="${(ry+5).toFixed(1)}" text-anchor="middle">${city==='L'?'테주강':'도루강'}</text>`;boxes.push([rx-30,ry-12,rx+30,ry+9])}
+  // 명소
+  const wide=o.view!=='center'&&(lo2-lo1)>0.03;
+  LMK[city].filter(m=>m[3].includes(city==='L'&&!wide?'c':'a')).forEach(([nm,la,lo])=>{const [x,y]=P([la,lo]);if(x<6||x>MW-6||y<10||y>MH-6)return;
+    const w=nm.length*15+6,mk=(tx,ty,an)=>{if(an==='middle')tx=Math.max(4+w/2,Math.min(MW-4-w/2,tx));const x0=an==='start'?tx-2:an==='end'?tx-w:tx-w/2;return [tx,ty,an,[x0,ty-16,x0+w+2,ty+3]]};
+    const tries=[mk(x+9,y+5,'start'),mk(x-9,y+5,'end'),mk(x,y+24,'middle'),mk(x,y-12,'middle'),mk(x+9,y+22,'start'),mk(x+9,y-10,'start'),mk(x-9,y+22,'end'),mk(x-9,y-10,'end')];
+    const ok=tries.find(c=>!hit(c[3]));if(!ok)return;boxes.push(ok[3]);
+    s+=`<rect x="${(x-4).toFixed(1)}" y="${(y-4).toFixed(1)}" width="8" height="8" fill="#2a1d12"/><rect x="${(x-1.5).toFixed(1)}" y="${(y-1.5).toFixed(1)}" width="3" height="3" fill="#fffdf5"/><text x="${ok[0].toFixed(1)}" y="${ok[1].toFixed(1)}" text-anchor="${ok[2]}">${nm}</text>`});
+  // 주변 가게(흐리게): 추천 지도에서만
+  if(o.hi)S.filter(x=>x.c===city&&!shops.includes(x)).forEach(x=>{const [px,py]=P(GEO[x.id]);if(inV([px,py]))s+=`<rect x="${(px-4).toFixed(1)}" y="${(py-4).toFixed(1)}" width="8" height="8" fill="#c9bfa9" stroke="#8c8272" stroke-width="1.5"/>`});
+  // 가게 핀
+  CL.slice().sort((a,c)=>a.p[1]-c.p[1]).forEach(c=>{const [px,py]=c.p,k=c.m.length,done=c.m.every(q=>ate(q.x)),w=c.w,bx=c.bx;
+    const lab=c.m.map(q=>(q.n?q.n+'번 ':'')+q.x.ko+(ate(q.x)?' 방문 완료':'')).join(', ');
+    s+=`<g class="pin" data-ids="${c.m.map(q=>q.x.id).join(',')}" data-ns="${c.m.map(q=>q.n).join(',')}" tabindex="0" role="button" aria-label="${k>1?'가게 '+k+'곳 모임: ':''}${esc(lab)}">`
+      +`<rect class="hit" x="${(px-24).toFixed(1)}" y="${(py-38).toFixed(1)}" width="${(Math.max(px+12,bx+w+2)-px+24).toFixed(1)}" height="44" rx="4"/>`
+      +`<rect x="${(px-1).toFixed(1)}" y="${(py-3).toFixed(1)}" width="2" height="5" fill="#2a1d12"/>`
+      +(k>1?sprG('tart',1.4,PAL,px-15.2,py-25):'')+sprG('tart',1.4,PAL,px-11.2,py-21);
+    if(c.lab)s+=`<rect x="${bx.toFixed(1)}" y="${(py-33).toFixed(1)}" width="${w.toFixed(1)}" height="16" fill="${k>1?'#1f5fa8':'#2a1d12'}"/><text class="bn" x="${(bx+w/2).toFixed(1)}" y="${(py-20.5).toFixed(1)}" text-anchor="middle">${c.lab}</text>`;
+    if(!o.hi&&done)s+=`<rect x="${(px-20).toFixed(1)}" y="${(py-31).toFixed(1)}" width="14" height="13" fill="#2a1d12"/>`+sprG('chk',1.4,{k:'#ffffff'},px-18,py-28.5);
+    s+='</g>'});
+  return s+'</svg>'}
+function mapHint(wrap,txt){$(wrap+' .mapinfo').innerHTML=`<p>${txt}</p>`}
+function pinTap(g){const svg=g.closest('svg'),wrap=g.closest('.mapwrap'),info=wrap.querySelector('.mapinfo'),list=info.dataset.list;
+  svg.querySelectorAll('.pin.sel').forEach(q=>q.classList.remove('sel'));g.classList.add('sel');
+  const ids=g.dataset.ids.split(','),ns=g.dataset.ns.split(',');
+  info.innerHTML=(ids.length>1?`<p>이 자리에 가게가 ${ids.length}곳 모여 있어요. 아래에서 골라 보세요.${ids.length>3&&wrap.id==='shopMapWrap'&&document.querySelector('#zoomBtns').style.display!=='none'&&st.zoom!=='center'?' 위의 <b>시내 크게</b>를 누르면 나눠서 보여요.':''}</p>`:'')+ids.map((id,k)=>{const s=byId[id],r=+ns[k];
+    return `<div class="mi"><b>${r?r+'. ':''}${esc(s.ko)}${ate(s)?' (방문 완료)':''}</b><span class="tarts" style="min-height:0;padding:0">${tartRow(TARTS[s.id])}</span><span>${esc((BR[s.id]&&BR[s.id].branch)||s.area)}</span>`
+      +`<div class="two"><button class="btn" data-goto="${s.id}" data-in="${list}">카드 보기</button><a class="btn go" href="${s.map}" target="_blank" rel="noopener"><span>길 찾기</span></a></div></div>`}).join('');
+  info.scrollIntoView({behavior:smooth(),block:'nearest'})}
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.pin');if(g)pinTap(g)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('pin')){e.preventDefault();pinTap(e.target)}});
+// ---------- 오락거리 게임 ----------
+let games={};
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+function bestOf(key,n){prefs.best=prefs.best||{};const old=prefs.best[key]||0,best=Math.max(old,n);prefs.best[key]=best;save();return [best,n>old&&n>0]}
+const ROYAL=[[300,'나타 여황제','empress',{}],[200,'나타 여왕','crown',{}],[100,'나타 공주','tiara',{}],[0,'나타 공주 후보','tiara',{T:'#cfc8b8',R:'#e2ddd2',e:'#cfc8b8'}]];
+const rankOf=n=>ROYAL.find(r=>n>=r[0]),nextOf=n=>ROYAL.slice().reverse().find(r=>r[0]>n);
+const crownImg=(r,px)=>spr(r[2],px||3,Object.assign({},PAL,r[3]));
+const josa=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c%28?'이':'가'};
+const total=()=>prefs.total||0;
+function pbar(n){const r=rankOf(n),nx=nextOf(n);if(!nx)return '<p>가장 높은 칭호예요! 계속 모아 보세요.</p>';
+  const filled=Math.floor((n-r[0])/(nx[0]-r[0])*10);
+  return `<div class="pbar" role="img" aria-label="다음 칭호까지 ${nx[0]-n}개 남음">${Array.from({length:10},(_,i)=>`<i class="${i<filled?'f':''}"></i>`).join('')}</div><p>다음 칭호 '${nx[1]}'까지 <b>${nx[0]-n}개</b> 남았어요.</p>`}
+document.querySelectorAll('.ladder').forEach(e=>e.innerHTML='<b>나타를 모을수록 칭호가 올라가요</b>'
+  +ROYAL.slice().reverse().map(r=>`<div class="rung"><span class="cw">${crownImg(r,2)}</span><span><b>${r[1]}</b> ${r[0]?r[0]+'개':'처음 시작'}</span></div>`).join('')
+  +'<span>두 게임에서 모은 나타가 모두 더해져요. 100개, 200개, 300개마다 <b>황금 타일</b>이 생겨요. 칭호와 황금 타일은 즐길거리 첫 화면의 게임 보상에 모여요. 실제 방문 기록과는 따로예요.</span>');
+function bestLine(){const n=total(),r=rankOf(n);return `<span class="cw">${crownImg(r,3)}</span><span>내 칭호: <b>${r[1]}</b><br>지금까지 모은 나타 ${n}개${pbar(n)}</span>`}
+function gameResult(k,n,verb){const before=total(),after=before+n;prefs.total=after;const [,rec]=bestOf(k,n);
+  const ups=ROYAL.filter(r=>r[0]>0&&before<r[0]&&after>=r[0]),r=rankOf(after);renderReward();
+  return `<span class="cw">${crownImg(r,4)}</span><span><b class="tier">이번 판 나타 ${n}개를 ${verb}!</b>${rec?'한 판 최고 기록이에요. ':''}지금까지 모은 나타는 ${after}개예요.`
+    +(ups.length?`<br><b>${r[1]}${josa(r[1])} 되었어요! 황금 타일을 얻었어요.</b><br><a href="#fun">게임 보상 보러 가기</a>`:'')+pbar(after)+'</span>'}
+function stopGames(){clearTimeout(games.ovT);clearInterval(games.ovClock);cancelAnimationFrame(games.raf);games={};
+  document.querySelectorAll('.ov.on,.ov.hit').forEach(o=>o.classList.remove('on','hit'));
+  ['#ovenStart','#catchStart'].forEach(s=>$(s).disabled=false);$('#ovenBest').innerHTML=bestLine();$('#catchBest').innerHTML=bestLine();drawCatch(null)}
+
+// 1. 나타 운세 뽑기
+const FORT=['오늘은 바삭한 것이 잘 맞는 날이에요.','단 것이 당기는 날이에요. 하나 더 드셔도 괜찮아요.','앉아서 천천히 먹으면 복이 와요.','계피 가루를 듬뿍 뿌리면 좋은 일이 생겨요.','처음 가 보는 가게에 행운이 있어요.','갓 구운 것을 만나는 날이에요. 따뜻할 때 드세요.','커피 한 잔을 곁들이면 더 좋은 날이에요.','사진을 한 장 찍어 가족에게 보내 보세요. 웃음이 돌아와요.','두 개를 사서 하나는 나눠 드세요. 기쁨이 두 배가 돼요.','길을 조금 헤매도 괜찮아요. 근처에 또 맛있는 집이 있어요.','점원에게 오브리가다라고 말해 보세요. 미소가 돌아와요.','대박! 오늘은 에그타르트 운이 최고예요.'];
+function luckBoard(){$('#luck').innerHTML=Array.from({length:20},(_,i)=>`<button class="lk" aria-label="${i+1}번 칸 뽑기">${spr('ticket',3)}<span>${i+1}</span></button>`).join('');$('#luckResult').innerHTML=''}
+function luckPick(b){b.disabled=true;b.classList.add('open');b.innerHTML=spr('tart',2);b.setAttribute('aria-label','뽑은 칸');
+  const f=FORT[Math.floor(Math.random()*FORT.length)],pool=S.filter(s=>s.c===st.city&&s.g!=='E'&&!ate(s)),list=pool.length?pool:S.filter(s=>s.c===st.city&&s.g!=='E'),s=list[Math.floor(Math.random()*list.length)];
+  $('#luckResult').innerHTML=`<div class="box lres"><p class="px">오늘의 나타 운세</p><p class="fort">${esc(f)}</p><p>오늘 가 볼 ${st.city==='L'?'리스본':'포르투'} 가게: <b>${esc(s.ko)}</b></p><span class="tarts" style="min-height:0;padding:0">${tartRow(TARTS[s.id])}</span><a class="btn go" href="${s.map}" target="_blank" rel="noopener">구글 지도로 길 찾기</a></div>`;
+  $('#luckResult').scrollIntoView({behavior:smooth(),block:'nearest'})}
+
+// 4. 오븐에서 나타 꺼내기
+$('#ovens').innerHTML=Array.from({length:9},(_,i)=>`<button class="ov" data-o="${i}" aria-label="오븐 ${i+1}">${spr('oven',4)}<span class="t">${spr('tart',3)}</span></button>`).join('');
+function ovenHud(){const g=games,s=Math.max(0,Math.ceil((g.end-Date.now())/1000));$('#ovenHud').textContent=`꺼낸 나타 ${g.score}개 · 남은 시간 ${s}초`}
+function ovenStart(){stopGames();const g=games;g.oven=1;g.score=0;g.end=Date.now()+30000;g.last=-1;
+  $('#ovenStart').disabled=true;$('#ovenResult').innerHTML='';ovenHud();$('#ovenHud').scrollIntoView({behavior:smooth(),block:'start'});
+  g.ovClock=setInterval(()=>{ovenHud();if(Date.now()>=g.end)ovenEnd()},250);g.ovT=setTimeout(ovenPop,600)}
+function ovenPop(){const g=games;if(!g.oven)return;document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));
+  let i;do{i=Math.floor(Math.random()*9)}while(i===g.last);g.last=i;const el=document.querySelector(`.ov[data-o="${i}"]`);el.classList.add('on');
+  g.ovT=setTimeout(()=>{el.classList.remove('on');g.ovT=setTimeout(ovenPop,350)},g.end-Date.now()>15000?1500:1200)}
+function ovenHit(el){const g=games;if(!g.oven||!el.classList.contains('on'))return;g.score++;el.classList.remove('on');el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),300);
+  clearTimeout(g.ovT);ovenHud();g.ovT=setTimeout(ovenPop,350)}
+function ovenEnd(){const n=games.score;$('#ovenResult').innerHTML=gameResult('oven',n,'꺼냈어요');stopGames();$('#ovenHud').textContent=`꺼낸 나타 ${n}개`;$('#ovenStart').textContent='다시 하기';$('#ovenResult').scrollIntoView({behavior:smooth(),block:'nearest'})}
+
+// 5. 떨어지는 나타 받기
+const LW=96,LH=100,TW=24,cv=$('#catchCv'),cx=cv.getContext('2d');cv.width=LW;cv.height=LH;
+const sprCv=(rows,pal)=>{const w=Math.max(...rows.map(r=>r.length)),c=document.createElement('canvas');c.width=w;c.height=rows.length;const x=c.getContext('2d');
+  rows.forEach((r,y)=>[...r].forEach((ch,i)=>{if(pal[ch]){x.fillStyle=pal[ch];x.fillRect(i,y,1,1)}}));return c};
+const IMG={mini:sprCv(SPR.mini,PAL),tray:sprCv(SPR.tray,PAL)},TRAYY=LH-8-5;
+function drawCatch(g){cx.fillStyle=getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#fff3c4';cx.fillRect(0,0,LW,LH);
+  const tile=sprCv(TILE,TILEPAL[st.city]);for(let x=0;x<LW;x+=8)cx.drawImage(tile,x,LH-8);
+  if(g)g.items.forEach(it=>cx.drawImage(IMG.mini,Math.round(it.x),Math.round(it.y)));
+  cx.drawImage(IMG.tray,Math.round(g?g.tx:(LW-TW)/2),TRAYY)}
+const clampX=x=>Math.max(0,Math.min(LW-TW,x));
+const toX=e=>{const r=cv.getBoundingClientRect();return clampX((e.clientX-r.left)/r.width*LW-TW/2)};
+function catchStart(){stopGames();const g=games;g.catch=1;g.score=0;g.items=[];g.tx=g.target=(LW-TW)/2;g.hold=0;
+  const t0=performance.now();g.end=t0+30000;g.next=t0+500;g.prev=t0;g.hud='';
+  $('#catchStart').disabled=true;$('#catchResult').innerHTML='';$('#catchHud').scrollIntoView({behavior:smooth(),block:'start'});
+  const step=now=>{if(!games.catch)return;const dt=Math.min(.05,(now-g.prev)/1000);g.prev=now;const left=g.end-now,prog=1-Math.max(0,left)/30000;
+    if(g.hold)g.target=clampX(g.target+g.hold*80*dt);
+    const d=g.target-g.tx,mv=120*dt;g.tx+=Math.abs(d)<mv?d:Math.sign(d)*mv;
+    if(now>=g.next){g.items.push({x:2+Math.random()*(LW-12),y:-6});g.next=now+1300-450*prog}
+    const v=20+12*prog;
+    g.items=g.items.filter(it=>{it.y+=v*dt;const mid=it.x+5;if(it.y+6>=TRAYY+2&&it.y+6<=TRAYY+6&&mid>=g.tx-2&&mid<=g.tx+TW+2){g.score++;return false}return it.y<LH-12});
+    drawCatch(g);const h=`받은 나타 ${g.score}개 · 남은 시간 ${Math.max(0,Math.ceil(left/1000))}초`;if(h!==g.hud){g.hud=h;$('#catchHud').textContent=h}
+    if(left<=0)return catchEnd();games.raf=requestAnimationFrame(step)};
+  games.raf=requestAnimationFrame(step)}
+function catchEnd(){const n=games.score;$('#catchResult').innerHTML=gameResult('catch',n,'받았어요');stopGames();$('#catchHud').textContent=`받은 나타 ${n}개`;$('#catchStart').textContent='다시 하기';$('#catchResult').scrollIntoView({behavior:smooth(),block:'nearest'})}
+cv.addEventListener('pointerdown',e=>{if(!games.catch)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}games.target=toX(e)});
+cv.addEventListener('pointermove',e=>{if(games.catch&&(e.pointerType==='mouse'||e.buttons))games.target=toX(e)});
+document.querySelectorAll('[data-hold]').forEach(b=>{b.addEventListener('pointerdown',()=>{if(games.catch){games.hold=+b.dataset.hold;games.target=games.tx}});
+  ['pointerup','pointerleave','pointercancel'].forEach(x=>b.addEventListener(x,()=>{if(games.catch)games.hold=0}));b.addEventListener('contextmenu',e=>e.preventDefault())});
+addEventListener('keydown',e=>{if(games.catch&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();games.hold=e.key==='ArrowLeft'?-1:1}});
+addEventListener('keyup',e=>{if(games.catch&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))games.hold=0});
+// ---------- 시작 ----------
+luckBoard();bigSet();obRender();render();route();
+</script>
+</body>
+</html>
