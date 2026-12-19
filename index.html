@@ -639,7 +639,7 @@ const FLAT=PH.flatMap(g=>g[1]),byId=Object.fromEntries(S.map(s=>[s.id,s]));
 // 카드의 값·시간·자리·화장실은 branch에 적은 지점 기준. 다른 지점은 따로 적음
 const BR={
  manL:{branch:'시아두 본점 (로레투 거리)',others:[{name:'아우구스타 거리 지점',note:'화장실이 있다는 구글 지도 후기가 있어요. 관리가 아쉽다는 평도 있어요.',map:mapU('Manteigaria Rua Augusta Lisboa','ChIJK1ToqQ41GQ0RCsk4nxl42os')}]},
- fabL:{branch:'헤스타우라도르스 광장 지점',others:[{name:'아우구스타 거리 지점',note:'앉는 자리가 2층에 있어요. 여는 시간 8~23시 (구글 지도 2026년 12월 19일 확인).',map:mapU('Fabrica da Nata Rua Augusta Lisboa','ChIJtcBGmHg0GQ0Rs2Bxbnkz50Q')}]},
+ fabL:{branch:'헤스타우라도르스 광장 지점',others:[{name:'아우구스타 거리 지점',note:'앉는 자리가 2층에 있어요. 여는 시간 8:00~23:00 (구글 지도 2026년 12월 19일 확인).',map:mapU('Fabrica da Nata Rua Augusta Lisboa','ChIJtcBGmHg0GQ0Rs2Bxbnkz50Q')}]},
  casL:{branch:'시아두 가헤트 거리 지점',note:'리스본에 다른 지점도 있어요. 이 카드의 정보는 가헤트 거리 지점 기준이에요.'},
  fabP:{branch:'산타 카타리나 거리 331 지점',others:[{name:'상벤투 역 앞 지점',note:'화장실이 있다는 블로그 글이 있어요.',map:mapU('Fabrica da Nata Sao Bento Porto')}]},
  nlis:{branch:'산타 카타리나 거리 506 지점',others:[{name:'꽃의 거리 지점',note:'더 작은 가게이고 바깥 자리가 있어요.',map:mapU('Nata Lisboa Rua das Flores Porto')}]},
@@ -699,7 +699,9 @@ const meter=(v,lab)=>v==null?'<span>후기로 확인하지 못했어요</span>':
 function priceTxt(p){if(!p)return '값 정보 미확인';const m=/^(.*?)\s*\(([^)]*)\)\s*$/.exec(p),base=m?m[1]:p,t=m?m[2]:'',d=/^(\d{4})-(\d{2})$/.exec(t);
   const w=d?`${d[1]}년 ${+d[2]}월 기준`:/^\d{4}$/.test(t)?`${t}년 기준`:t==='후기 기준'?'후기 기준, 확인 시점 모름':'확인 시점 모름';
   return `${esc(base)} <small class="when">(${w})</small>`}
-const hoursTxt=s=>s.hours?`${esc(s.hours)} <small class="when">(${s.hSrc==='gm'?'구글 지도 2026년 12월 19일 확인':'조사한 글 기준, 확인 시점 모름'})</small>`:'여는 시간 정보 미확인';
+// 여는 시간은 7:00~20:30처럼 시와 분을 다 적음 ('19시'처럼 끝나는 시각만 있으면 '19:00까지')
+const fmtH=h=>String(h||'').replace(/(\d{1,2})(?::(\d{2}))?\s*~\s*(\d{1,2})(?::(\d{2}))?\s*시?/g,(_,a,b,c,d)=>`${a}:${b||'00'}~${c}:${d||'00'}`).replace(/(\d{1,2})시/g,'$1:00까지');
+const hoursTxt=s=>s.hours?`${esc(fmtH(s.hours))} <small class="when">(${s.hSrc==='gm'?'구글 지도 2026년 12월 19일 확인':'조사한 글 기준, 확인 시점 모름'})</small>`:'여는 시간 정보 미확인';
 const tarts=n=>`<button class="tarts" data-leg="tart" aria-label="여행객 추천도 5점 중 ${n}점. ${TMEAN[n]}. 누르면 설명이 나옵니다">${tartRow(n)}</button>`;
 const WHYS=new Map();
 function card(s,o){const L=log[s.id]||{},open=openIds.has(s.id),seat=SEAT[s.seat]||SEAT['?'],x=s.x||{},b=BR[s.id]||{},n=TARTS[s.id];
@@ -953,7 +955,7 @@ document.addEventListener('input',e=>{if(e.target.matches('textarea[data-m]')){c
 document.addEventListener('keydown',e=>{if(!$('#pro').hidden){if(e.key==='Escape')closePro();else if(e.key==='ArrowRight')goPro(proK+1);else if(e.key==='ArrowLeft')goPro(proK-1);return}
   if(e.key==='Escape'){$('#show').hidden=true;$('#legend').hidden=true}});
 addEventListener('hashchange',route);
-addEventListener('claude:export',e=>e.detail.setRows('#shops',S.map(s=>({도시:cityName(s.c),가게:s.ko,원어:s.pt,지점:(BR[s.id]&&BR[s.id].branch)||s.area,종류:GROUPS[s.g][0],여행객추천도:TARTS[s.id],맛:s.taste,값:s.price,여는시간:s.hours,자리:(SEAT[s.seat]||SEAT['?'])[1],화장실:s.wc==='y'?'있음':s.wc==='n'?'없음':'미확인',지도:s.map,방문완료:ate(s)?'예':'',방문일:(log[s.id]&&log[s.id].at)||'',메모:(log[s.id]&&log[s.id].memo)||''}))));
+addEventListener('claude:export',e=>e.detail.setRows('#shops',S.map(s=>({도시:cityName(s.c),가게:s.ko,원어:s.pt,지점:(BR[s.id]&&BR[s.id].branch)||s.area,종류:GROUPS[s.g][0],여행객추천도:TARTS[s.id],맛:s.taste,값:s.price,여는시간:fmtH(s.hours),자리:(SEAT[s.seat]||SEAT['?'])[1],화장실:s.wc==='y'?'있음':s.wc==='n'?'없음':'미확인',지도:s.map,방문완료:ate(s)?'예':'',방문일:(log[s.id]&&log[s.id].at)||'',메모:(log[s.id]&&log[s.id].memo)||''}))));
 
 // ---------- 처음 안내 (처음 들어오면 한 번, 쓰는 법에서 다시 보기) ----------
 SPR.hand=['.....kk.......','....kSSk......','....kSSk......','....kSSkkk....','....kSSkSSkk..','.kk.kSSkSSkSk.','kSSkkSSSSSSSSk','kSSSkSSSSSSSSk','.kSSSSSSSSSSSk','..kSSSSSSSSSk.','...kSSSSSSSk..','....kRRRRRk...','....kRRRRRk...','....kRRRRRk...'];
