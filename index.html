@@ -60,12 +60,6 @@ header{display:flex;align-items:center;gap:10px;padding:12px 0 0}header h1{font-
   <button class="btn" data-leg="help">쓰는 법 보기</button>
   <button class="btn" id="bigBtn" aria-pressed="false">글자 크게</button>
 </div>
-<div class="box intro" id="intro" hidden>
-  <p class="introt">이렇게 쓰면 돼요</p>
-  <ol><li>여행 중인 도시를 골라요.</li><li>좋아하는 맛을 골라요.</li><li>추천 가게로 떠나요!</li></ol>
-  <div class="two"><button class="btn" id="introClose">알겠어요</button><button class="btn" data-leg="help">자세한 쓰는 법</button></div>
-  <p class="hint">다른 휴대폰에서 쓰던 기록이 있나요? <a class="lnk" href="#record-import">여행 기록에서 가져오기</a></p>
-</div>
 <div id="cityBlock">
   <h2 class="step">1. 지금 어느 도시인가요?</h2>
   <div class="two keep2" role="group" aria-label="도시 고르기">
@@ -445,6 +439,7 @@ html.big #toast{bottom:calc(110px + env(safe-area-inset-bottom))}
   <div class="box">
     <div class="leghead"><h2 id="legTitle">그림과 표시의 뜻</h2><button class="btn legClose2">닫기 ✕</button></div>
     <p id="legNow"></p>
+    <button class="btn startb" id="proAgain" hidden style="margin-bottom:14px">처음 안내 다시 보기 (메뉴 소개)</button>
     <div id="legHere" hidden></div>
     <h3 id="howtoH" class="legh" hidden style="margin-top:4px">처음부터 끝까지</h3>
     <ol id="howto" hidden>
@@ -469,6 +464,40 @@ nav a{font-weight:800;text-decoration:none;color:var(--ink);text-align:center;pa
 html.big nav a{font-size:.85rem;min-height:84px}
 nav a:last-child{border-right:0}nav a[aria-current="page"]{background:var(--main);color:var(--on-main)}
 </style>
+<!-- 처음 안내: 처음 들어오면 옆으로 넘기며 메뉴 다섯 개를 소개 -->
+<style>
+#pro{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column}
+.proband{height:24px;flex:0 0 auto;background-size:24px 24px;image-rendering:pixelated;border-bottom:3px solid var(--ink)}
+.prohead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 0;max-width:600px;width:100%;margin:0 auto}
+.prohead .px{font-size:1.1rem}.prohead .btn{min-height:48px}
+.proview{flex:1 1 0;min-height:0;overflow:hidden;max-width:600px;width:100%;margin:0 auto;touch-action:pan-y}
+.protrack{display:flex;height:100%;transition:transform .3s ease}
+.pslide{flex:0 0 100%;height:100%;overflow-y:auto;padding:12px 16px 8px;display:flex;flex-direction:column;gap:14px}
+.pslide>.box{display:grid;gap:12px}
+.pslide h2{font-size:1.35rem;display:flex;align-items:center;gap:10px}
+.pslide .part{display:flex;justify-content:center;padding:6px 0}
+.plist{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.plist li{display:flex;gap:10px;align-items:flex-start;font-size:1.05rem}
+.plist li>b:first-child{flex:0 0 auto;min-width:1.7em;height:1.7em;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);font-size:.95rem}
+.pnav{display:grid;grid-template-columns:repeat(5,1fr);border:3px solid var(--ink);background:var(--paper)}
+.pnav span{font-weight:800;text-align:center;font-size:.85rem;line-height:1.25;padding:6px 2px;border-right:2px solid var(--ink)}
+.pnav span:last-child{border-right:0}.pnav span.on{background:var(--main);color:var(--on-main)}
+.phands{display:grid;grid-template-columns:repeat(5,1fr);margin-top:-4px}.phands span{display:flex;justify-content:center}
+.pmock{display:grid;gap:4px}.pmock>small{font-weight:700;text-align:center}
+.prodots{display:flex;justify-content:center;gap:8px;padding:6px 0}
+.prodots i{width:12px;height:12px;border:2px solid var(--ink);background:var(--paper)}.prodots i.on{background:var(--ink)}
+.pronav{max-width:600px;width:100%;margin:0 auto;padding:0 16px calc(14px + env(safe-area-inset-bottom))}
+.pronav .btn{min-height:60px;font-size:1.1rem}#proPrev:disabled{opacity:.35}
+.pend{display:grid;gap:10px}.pend a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
+</style>
+<div id="pro" hidden role="dialog" aria-modal="true" aria-label="처음 안내">
+  <div class="proband" id="proBand"></div>
+  <div class="prohead"><span class="px" id="proStep" aria-live="polite"></span><button class="btn" id="proSkip">건너뛰기 ✕</button></div>
+  <div class="proview" id="proView"><div class="protrack" id="proTrack"></div></div>
+  <div class="prodots" id="proDots" aria-hidden="true"></div>
+  <div class="two keep2 pronav"><button class="btn" id="proPrev">◀ 이전</button><button class="btn startb" id="proNext">다음 ▶</button></div>
+</div>
+
 <nav aria-label="메뉴"><div>
   <a href="#pick">가게<br>추천</a><a href="#shops">전체<br>가게</a><a href="#order">현지<br>주문</a><a href="#record">여행<br>기록</a><a href="#fun">즐길<br>거리</a>
 </div></nav>
@@ -761,7 +790,7 @@ function route(){const h=(location.hash||'#pick').slice(1);
   document.querySelectorAll('nav a').forEach(a=>{if(m[a.hash.slice(1)]===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   stopGames();const pg=sub&&document.getElementById('f-'+sub);$('#funMenu').hidden=!!pg;document.querySelectorAll('.fpage').forEach(x=>x.hidden=x!==pg);
   $('#cityBlock').style.display=(id==='v-pick'||id==='v-shops'||sub==='luck')?'':'none';
-  $('#intro').hidden=!!prefs.introSeen||id!=='v-pick';scrollTo(0,0);
+  scrollTo(0,0);
   $('#importBox').open=h==='record-import';if(h==='record-import')setTimeout(()=>$('#importBox').scrollIntoView({block:'start'}),60)}
 
 // ---------- 알림 (실행 취소) ----------
@@ -793,7 +822,7 @@ function legend(kind,id){const s=id&&byId[id],x=(s&&s.x)||{};let t='',u='';
   if(s&&kind==='tart')t=`${s.ko}: 여행객 추천도 ${TARTS[s.id]}/5. ${TMEAN[TARTS[s.id]]}.`;
   if(s&&kind==='wc'){t=`${s.ko}: ${WC[s.id]?WC[s.id]+' ':''}${s.wc==='y'?'':'화장실 정보가 확인되지 않았어요. 없다는 뜻은 아니니 가게에서 물어보세요. 아래 메뉴 현지 주문에 화장실을 묻는 말이 있어요.'}`;u=s.wc==='y'?x.wcUrl:''}
   $('#legNow').innerHTML=esc(t)+(u?`<a href="${esc(u)}" target="_blank" rel="noopener">확인한 글 보기</a>`:'');
-  const help=kind==='help';$('#legTitle').textContent=help?'쓰는 법':'그림과 표시의 뜻';$('#howto').hidden=!help;$('#howtoH').hidden=!help;$('#legSub').hidden=!help;
+  const help=kind==='help';$('#legTitle').textContent=help?'쓰는 법':'그림과 표시의 뜻';$('#proAgain').hidden=!help;$('#howto').hidden=!help;$('#howtoH').hidden=!help;$('#legSub').hidden=!help;
   const hk=(location.hash||'#pick').slice(1),hv=HERE[hk]||HERE.pick;
   $('#legHere').hidden=!help;if(help)$('#legHere').innerHTML=`<h3>지금 보는 화면: ${hv[0]}</h3><ul>${hv[1].map(x=>`<li>${x}</li>`).join('')}</ul>`;
   $('#legend').hidden=false;$('#legend .box').scrollTop=0;$('.legClose2').focus()}
@@ -874,7 +903,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
   if(b.id==='luckReset'){luckBoard();return}
   if(b.dataset.hold)return;
   if(b.id==='toastUndo'){const f=toastUndo;hideToast();if(f)f();return}
-  if(b.id==='introClose'){prefs.introSeen=1;save();$('#intro').hidden=true;return}
+  if(b.id==='proSkip'){closePro();return}
+  if(b.id==='proPrev'){goPro(proK-1);return}
+  if(b.id==='proNext'){if(proK>=PRO.length-1)closePro();else goPro(proK+1);return}
+  if(b.id==='proAgain'){$('#legend').hidden=true;openPro();return}
   if(b.dataset.zoom){st.zoom=b.dataset.zoom;render();return}
   if(b.dataset.goto){const el=document.querySelector(`.card[data-id="${b.dataset.goto}"][data-list="${b.dataset.in}"]`);if(el)el.scrollIntoView({behavior:smooth(),block:'start'});return}
   if(b.dataset.grp){const g=b.dataset.grp;if(!S.some(s=>s.c===st.city&&s.g===g)){st.city=st.city==='L'?'P':'L';prefs.city=st.city;save();render()}
@@ -913,9 +945,42 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
   if(b.closest('#qTaste')||b.closest('#qNeed')){const t=b.dataset.t,k=t||b.dataset.n,arr=t?st.tastes:st.needs,i=arr.indexOf(k);if(i<0)arr.push(k);else arr.splice(i,1);savePick();render(true);return}});
 document.addEventListener('input',e=>{if(e.target.matches('textarea[data-m]')){const id=e.target.dataset.m;log[id]=log[id]||{};log[id].memo=e.target.value;save();
   document.querySelectorAll('[data-m="'+id+'"]').forEach(t=>{if(t!==e.target)t.value=e.target.value})}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#show').hidden=true;$('#legend').hidden=true}});
+document.addEventListener('keydown',e=>{if(!$('#pro').hidden){if(e.key==='Escape')closePro();else if(e.key==='ArrowRight')goPro(proK+1);else if(e.key==='ArrowLeft')goPro(proK-1);return}
+  if(e.key==='Escape'){$('#show').hidden=true;$('#legend').hidden=true}});
 addEventListener('hashchange',route);
 addEventListener('claude:export',e=>e.detail.setRows('#shops',S.map(s=>({도시:cityName(s.c),가게:s.ko,원어:s.pt,지점:(BR[s.id]&&BR[s.id].branch)||s.area,종류:GROUPS[s.g][0],여행객추천도:TARTS[s.id],맛:s.taste,값:s.price,여는시간:s.hours,자리:(SEAT[s.seat]||SEAT['?'])[1],화장실:s.wc==='y'?'있음':s.wc==='n'?'없음':'미확인',지도:s.map,방문완료:ate(s)?'예':'',방문일:(log[s.id]&&log[s.id].at)||'',메모:(log[s.id]&&log[s.id].memo)||''}))));
+
+// ---------- 처음 안내 (처음 들어오면 한 번, 쓰는 법에서 다시 보기) ----------
+SPR.hand=['.....kk.......','....kSSk......','....kSSk......','....kSSkkk....','....kSSkSSkk..','.kk.kSSkSSkSk.','kSSkkSSSSSSSSk','kSSSkSSSSSSSSk','.kSSSSSSSSSSSk','..kSSSSSSSSSk.','...kSSSSSSSk..','....kRRRRRk...','....kRRRRRk...','....kRRRRRk...'];
+const NAVS=['가게<br>추천','전체<br>가게','현지<br>주문','여행<br>기록','즐길<br>거리'];
+const pmock=k=>`<div class="pmock"><small>화면 맨 아래 메뉴</small><div class="pnav">${NAVS.map((x,i)=>`<span class="${i===k?'on':''}">${x}</span>`).join('')}</div><div class="phands">${NAVS.map((_,i)=>`<span>${i===k?spr('hand',2):''}</span>`).join('')}</div></div>`;
+const PRO=[
+ {h:'에그타르트 길잡이에 오신 걸 환영해요!',art:spr('pal',6),li:['리스본과 포르투에서 맛있는 에그타르트 가게를 찾아 드려요.','화면 맨 아래 <b>메뉴 다섯 개</b>만 알면 돼요. 하나씩 소개해 드릴게요!','옆으로 넘기거나 <b>다음</b>을 누르세요. 바로 쓰고 싶으면 <b>건너뛰기</b>를 눌러도 돼요.'],num:false},
+ {h:'① 가게 추천',nav:0,art:spr('tart',4),li:['지금 있는 도시(리스본·포르투)를 골라요.','좋아하는 맛을 골라요. 앉을 자리나 화장실이 꼭 필요하면 그것도 골라요.','권하는 가게에서 <b>구글 지도로 길 찾기</b>를 눌러 찾아가요.','먹고 나면 <b>방문 완료 체크</b>를 눌러요. 잘못 눌렀으면 <b>실행 취소</b>!']},
+ {h:'② 전체 가게',nav:1,art:spr('shop',4),li:['이 도시의 가게가 모두 종류별로 모여 있어요.','그림 지도의 숫자는 가게 카드 번호와 같아요.','파란 칸은 가까이 모인 가게예요. 누르면 목록이 나와요.']},
+ {h:'③ 현지 주문',nav:2,art:spr('cup',5),li:['에그타르트 개수와 마실 것을 고르면 포르투갈어 주문 문장이 만들어져요.','<b>점원에게 크게 보여 주기</b>를 누르고 화면을 보여 주세요.','"화장실이 어디예요?" 같은 자주 쓰는 한마디도 있어요.']},
+ {h:'④ 여행 기록',nav:3,art:spr(TILE,5,TILEPAL.L),li:['방문 완료한 가게마다 타일 벽에 에그타르트가 하나씩 놓여요.','가게마다 메모와 <b>나의 만족도</b>를 남길 수 있어요.','휴대폰을 바꿀 때는 <b>기록 복사하기</b>로 카카오톡에 보내 두세요.']},
+ {h:'⑤ 즐길거리',nav:4,art:spr('oven',4)+spr('tiara',4),li:['에그타르트가 어디서 왔는지 알려 주는 <b>만화 이야기</b>가 있어요.','쉬어 갈 때 <b>미니 게임</b> 세 가지를 해 보세요.','나타를 많이 모으면 공주, 여왕, 여황제 칭호를 받아요!']},
+ {h:'준비 끝! 맛있는 여행 되세요',art:spr('pal',5),li:['헷갈리면 언제든 화면 위의 <b>쓰는 법 보기</b>를 눌러 보세요. 지금 보고 있는 화면 설명이 먼저 나와요.','이 소개도 거기서 다시 볼 수 있어요.'],num:false,end:true}];
+let proK=0;
+$('#proTrack').innerHTML=PRO.map((p,k)=>`<section class="pslide" aria-label="${k+1}번째 안내">${p.nav!=null?pmock(p.nav):''}<div class="box"><h2>${p.h}</h2><div class="part">${p.art}</div>
+  <ul class="plist">${p.li.map((x,i)=>`<li>${p.num===false?'<b>♥</b>':`<b>${i+1}</b>`}<span>${x}</span></li>`).join('')}</ul>
+  ${p.end?`<div class="pend"><a class="btn" href="#record-import" id="proImport">다른 휴대폰에서 쓰던 기록 가져오기</a></div>`:''}</div></section>`).join('');
+$('#proDots').innerHTML=PRO.map(()=>'<i></i>').join('');
+function goPro(k){proK=Math.max(0,Math.min(PRO.length-1,k));$('#proTrack').style.transform=`translateX(${-proK*100}%)`;
+  document.querySelectorAll('.pslide').forEach((s,i)=>{s.setAttribute('aria-hidden',i!==proK);s.inert=i!==proK;if(i===proK)s.scrollTop=0});
+  document.querySelectorAll('#proDots i').forEach((d,i)=>d.classList.toggle('on',i===proK));
+  $('#proStep').textContent=`${proK+1} / ${PRO.length}`;$('#proPrev').disabled=proK===0;
+  $('#proNext').textContent=proK===PRO.length-1?'시작하기 ▶':'다음 ▶'}
+function openPro(){$('#proBand').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(spr(TILE,3,TILEPAL[st.city]))}")`;
+  $('#pro').hidden=false;goPro(0);$('#proNext').focus({preventScroll:true})}
+function closePro(){$('#pro').hidden=true;prefs.prologueSeen=1;save()}
+document.addEventListener('click',e=>{if(e.target.closest('#proImport'))closePro()});
+(()=>{let x0=null,y0=0;const v=$('#proView');
+  v.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
+  v.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)goPro(proK+(dx<0?1:-1))});
+  v.addEventListener('pointercancel',()=>{x0=null})})();
+if(!prefs.prologueSeen)openPro();
 
 // ---------- 그림 지도 ----------
 const GEO={belem:[38.6975105,-9.2032276],manL:[38.7108394,-9.1440551],fabL:[38.7157911,-9.1411032],casL:[38.7109263,-9.1404735],aloma:[38.7173268,-9.16658],santo:[38.7114227,-9.1329889],nacional:[38.7131248,-9.1381108],versailles:[38.7355003,-9.1456547],bread:[38.7273876,-9.1484467],natelier:[38.712192,-9.1387697],vegan:[38.7110546,-9.1430434],
